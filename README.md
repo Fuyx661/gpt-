@@ -21,7 +21,7 @@
 
 ## 当前研究入口
 
-- [Rolling M-Cert 统一研究框架 v0.4](research/TSG_Rolling_M_Cert_Unified_Framework.md)：唯一现行规范；已纳入累计支付目标和 A2 稳态运行方向，资源恢复机制与稳态判据仍为 OPEN。
+- [Rolling M-Cert 统一研究框架 v0.5](research/TSG_Rolling_M_Cert_Unified_Framework.md)：唯一现行规范；已纳入累计支付目标、A2 稳态运行方向和 C 型跨 Provider/跨时段自适应报价范围；资源恢复机制、稳态判据和自适应更新函数仍为 OPEN。
 - [R3 综合修复与验收](research/R3_Closure_Plan.md)：R3 实现和验证记录。
 - [TSG 研究设计修订讨论（2026-11-29）](research/TSG_DESIGN_REVIEW_2026-11-29.md)：记录运行时域、累计支付目标、自适应报价、合同粒度及局部/全局支付证书的修订依据；不是第二套现行规范。
 - [R3 v0.3 集成审计与综合验证（2026-11-29）](research/R3_V03_INTEGRATION_REPORT.md)：历史开发批次的实际实现与测试证据；不能证明后续修订机制已经实现。
