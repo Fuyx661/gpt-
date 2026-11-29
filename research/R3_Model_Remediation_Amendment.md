@@ -4,7 +4,7 @@
 
 当前实现增量：默认仍为两档，现另支持4/10档；增加最小公开配置白名单、公开P/Q/PF与登记限制、初始EV不可达校验和赋值前计划验证。未决私有计算不再被Oracle视为无解，大域参考明确为MILP及有界AC见证。FNA服务目标与network_only域分开；每种顺序147个连续低总量见证不能当作有限合同问题必要量证明。κ及线性成本含义不变，成本配置与独立报价覆盖的实际结果见新报告。以下2026-11-28模型正文保留为默认两档实现与条件说明，其历史运行规模不代表本轮批次。
 
-2026-11-28。唯一规范仍为[统一框架v0.3](TSG_Rolling_M_Cert_Unified_Framework.md)。本文件登记实际实现与严格适用边界，不另立研究阶段。[实际结果](R3_RESOURCE_REMEDIATION_REPORT.md)及[代码338797a](https://github.com/Fuyx661/Flexibility/commit/338797a62d5024cd30ef3429298f30a16a2e5225)。
+2026-11-28 时唯一规范为[统一框架v0.3](TSG_Rolling_M_Cert_Unified_Framework.md)；本文件内容是该版本的历史实现记录。当前唯一现行规范为[统一框架v0.5](TSG_Rolling_M_Cert_Unified_Framework.md)，本历史段不得作为现行报价协议或系统级目标的依据。本文件登记实际实现与严格适用边界，不另立研究阶段。[实际结果](R3_RESOURCE_REMEDIATION_REPORT.md)及[代码338797a](https://github.com/Fuyx661/Flexibility/commit/338797a62d5024cd30ef3429298f30a16a2e5225)。
 
 ## 信息与固定合同域
 
