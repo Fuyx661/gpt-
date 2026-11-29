@@ -27,7 +27,7 @@
 ## 3. Provider 物理与经济模型
 
 ### BESS
-基线充电 \(p^{ch,0}\) 按无服务轨迹可行，基线放电为零；充电时禁止额外放电。实际额外放电更新
+有限期开发模型中，基线充电 \(p^{ch,0}\) 按无服务轨迹可行，基线放电为零；充电时禁止额外放电。A2 长期运行下的补充充电策略和能量恢复机制仍为 OPEN。实际额外放电更新
 \[
 SOC_{t+1}=SOC_t+\eta^{ch}p^{ch,0}_t\Delta t/E^{bat}-q_t^{act}\Delta t/(\eta^{dis}E^{bat}).
 \]
@@ -46,13 +46,13 @@ SOC_{t+1}=SOC_t+\eta^{ch}p^{ch,0}_t\Delta t/E^{bat}-q_t^{act}\Delta t/(\eta^{dis
 
 固定状态下扩展阈值
 \[
-\tau_{ij,t}=\begin{cases}(C_{ij,t}+\kappa_i)/E_{ij,t},&q_{ij,t}\in\mathcal Q^P_{i,t},\\+\infty,&\text{物理不可履约}.\end{cases}
+\tau_{ij,t}=\begin{cases}(C_{ij,t}+\kappa_i)/E_{ij,t},&q_{ij,t}\in\mathcal Q^P_{i,t},\+\infty,&\text{物理不可履约}.\end{cases}
 \]
 有效 ACCEPT 当且仅当物理可行且报价收益减成本不低于固定门槛，否则有效 REJECT。经济与物理拒绝无需区分；技术错误、超时及数值未决不是有效 REJECT。前提为状态和合同冻结、同合同确定单调反馈、接受承诺当期有效、单授标。
 
 当前开发限制：作者要求暂不修改四状态 Provider 接口。保留 ACCEPTED/ECONOMIC_REJECT/PHYSICAL_INFEASIBLE/UNRESOLVED 供开发诊断及回归；新在线策略仅使用共同 ACCEPT/REJECT 语义（物理/经济拒绝都为有效拒绝，未决无价格证据），不得利用分类原因直接剪枝或提前终止。该策略隔离为迁移要求，不等于最终二元接口已实现；正式论文实验前另行确认接口迁移及验收。
 
-价格域、价格分辨率与实际报价跳步必须分开定义：\(\Lambda\) 是用于复现的有限价格集合，最小分辨率由数值精度/校准确定，实际第 k 次报价跳步应由自适应策略决定，不再把 0.05 作为固定研究规则。0.20 起报、0.05 步长、1.00 上限仅为 v0.3 开发配置，不是市场规则或正式校准值。**自适应粗定位后细化的报价协议尚未冻结**：若首次 ACCEPT 即永久锁价，就不能在接受后继续向下二分；若要细化，必须明确是否允许已接受报价作为有效期内的条件性 standing offer 保留。该承诺语义由作者确认前列为 OPEN。无预设总询价预算；报价上限/最大有效报价数及技术失败处置须在价格域校准时明确。Oracle 与在线必须共享同一价格域、报价规则和接受容差。\(p^*=\min\{\lambda\in\Lambda:\lambda\ge\tau\}\)，空集无穷。初始 \(\ell=\lambda_{\min},h=+\infty\)；有效拒绝第k档更新下界至下一档，最高档拒绝退出；接受更新上界并保存实际报价承诺。若所有更低档均已拒绝，则识别最低网格价，不声称识别连续阈值。
+价格域、价格分辨率与实际报价跳步必须分开定义：有限离散价格集合可写为 \(\Lambda=\{\lambda_{\min}+k\delta_\lambda:k=0,\ldots,K\}\)，其中 \(\delta_\lambda\) 是最小价格分辨率，实际第 k 次报价跳步 \(\Delta\lambda_k\) 应由自适应策略决定，且为 \(\delta_\lambda\) 的整数倍；不再把 0.05 作为固定研究规则。0.20 起报、0.05 步长、1.00 上限仅为 v0.3 开发配置，不是市场规则或正式校准值。**自适应粗定位后细化的报价协议尚未冻结**：若首次 ACCEPT 即永久锁价，就不能在接受后继续向下二分；若要细化，必须明确是否允许已接受报价作为有效期内的条件性 standing offer 保留。该承诺语义由作者确认前列为 OPEN。无预设总询价预算；报价上限/最大有效报价数及技术失败处置须在价格域校准时明确。Oracle 与在线必须共享同一价格域、报价规则和接受容差。\(p^*=\min\{\lambda\in\Lambda:\lambda\ge\tau\}\)，空集无穷。初始 \(\ell=\lambda_{\min},h=+\infty\)；有效拒绝第k档更新下界至下一档，最高档拒绝退出；接受更新上界并保存实际报价承诺。若所有更低档均已拒绝，则识别最低网格价，不声称识别连续阈值。
 
 跨合同推断是待证明候选机制：同 Provider、同冻结状态、固定门槛、可行域向下封闭、总成本随数量非减时，扩展最低总补偿 T(q)=C(q)+κ（不可行设无穷）非减。大合同以总支付 S 接受可推出小合同同 S 可接受；小合同在 S 拒绝可推出大合同不超过 S 时拒绝。按总支付转成网格约束，不能直接假设单位价单调。推断接受不构成实际承诺，不可直接用于 U 或授标。EV 费用差/分段模型尤其需检验。证明前关闭；是否跳过已严格推断拒绝档位需明确规则并做公平消融，不擅自改变基础逐档协议。跨期历史可启发排序，不直接收紧严格界。
 
@@ -86,18 +86,19 @@ R3 已完成本轮集成审计与对应历史开发验证，但这不等于 v0.4
 
 文献入口（借鉴思想而非移植公式或证明）：Contract Design for Energy Demand Response https://doi.org/10.24963/ijcai.2017/167；Distribution-Level Flexibility Market for Congestion Management https://doi.org/10.3390/en11051056；Energy Storage State-of-Charge Market Model https://arxiv.org/abs/2207.07221；Integrated demand response considering substitute effect and time-varying response characteristics under incomplete information https://doi.org/10.1016/j.apenergy.2022.120594；Optimizing trading of electric vehicle charging flexibility https://doi.org/10.1016/j.apenergy.2024.125103；Efficient and Effective Budget-Feasible Mechanisms for Submodular Valuations https://doi.org/10.1016/j.artint.2025.104348；A Framework for Offering Short-Term Demand-Side Flexibility to a Flexibility Marketplace https://doi.org/10.3390/en13143612。正式引用前查核原文及适用范围。
 
-### 9. OPEN事项与决策记录
+## 9. OPEN事项与决策记录
 
 ### 9.1 作者已确认
 - 系统级目标：最小化运行至稳态停止时刻的累计激励支付，而非逐时段独立最低支付。
 - 运行终止方向：A2，物理系统持续运行直至达到稳态收敛条件。
 
 ### 9.2 OPEN：稍后讨论，不得自行假设
-- **资源恢复机制：**BESS 是否按周期/控制策略补充充电；CL 削减预算是否恢复、按何种生产周期恢复；EV 是否由持续到达/离站的新会话构成。作者已明确将“周期性再生还是资源逐渐耗尽”标记为稍后讨论。
+- **资源恢复机制：**BESS 长期补充充电/能量恢复轨迹；CL 削减预算是否恢复、按何种生产周期恢复；EV 新会话的持续到达/离站过程。作者已明确将“周期性再生还是资源逐渐耗尽”标记为稍后讨论。当前 BESS 基线充电、CL 有限预算、EV 会话生成均只是有限期开发模型，不可直接外推为 A2 长期运行机制。
 - **稳态判据：**稳态对象是资源状态、状态分布、运行指标还是联合状态；距离/统计量、容差、连续观察窗口、最大运行保护条件及未收敛标签。
-- **停止时刻与证书：**稳态停止时刻 \(\\tau_{ss}\) 如何计算，是否对不同策略采用可比的共同规则；如何构造对策略依赖停止时刻有效的全周期下界/上界。
+- **停止时刻与证书：**稳态停止时刻 \(\tau_{ss}\) 如何计算，是否对不同策略采用可比的共同规则；如何构造对策略依赖停止时刻有效的全周期下界/上界。
 - **长期评价：**当前已确认累计支付最小化方向；若 A2 产生无限运行或不存在有限稳态停止时刻，累计总和可能发散，是否需要改为长期平均支付/折扣累计支付必须重新向作者确认，不得自动替换已确认目标。
 - **全周期算法：**滚动前瞻、动态规划、近似价值函数或其他方法均只是候选，尚未选定。
+- **报价承诺：**自适应报价要在首次 ACCEPT 后继续细化，可能需要条件性 standing offer；是否允许保留已接受报价、其有效期和撤回/授标规则尚未确认。
 
 ### 9.3 其他尚未冻结事项
 正式经济系数/分布、合同档数、报价域与最小精度、报价跳步策略、首次接受后的承诺语义、PF、数据校准、跨合同推断条件/使用规则、最终排序及全周期证书均待审计或作者确认。
