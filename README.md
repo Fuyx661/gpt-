@@ -21,6 +21,7 @@
 
 - [Rolling M-Cert 统一研究框架 v0.3](research/TSG_Rolling_M_Cert_Unified_Framework.md)：唯一现行规范。
 - [R3 综合修复与验收](research/R3_Closure_Plan.md)：当前实施任务。
+- [TSG 研究设计修订讨论（2026-11-29，待作者确认）](research/TSG_DESIGN_REVIEW_2026-11-29.md)：讨论运行时域、累计支付目标、自适应报价、合同粒度及局部/全局支付证书；尚未替代 v0.3 规范。
 - R1/R2/R3 历史记录不可解释为 v0.3 已验证。
 
 - [R3 v0.3 集成审计与综合验证（2026-11-29）](research/R3_V03_INTEGRATION_REPORT.md)：本轮任务已完成；完整框架、正式校准及严格AC认证仍待完成，失败结果保留。
