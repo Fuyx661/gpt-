@@ -4,7 +4,11 @@
 
 > 2026-11-28 实现状态更新：[R3 修复与新模型实际结果](R3_RESOURCE_REMEDIATION_REPORT.md)及[模型修订说明](R3_Model_Remediation_Amendment.md)。Flexibility main `338797a` 已实现 v0.3 的公开上界固定合同域、隐藏真实能力、EV执行后重排及P/Q登记、共同反馈策略适配、无二次确认和无预设询价预算。Provider四状态端点保留；20×24 h新闭环完成，仍有177期实际电压违规，不表示完整Rolling M-Cert或市场校准通过。Minimax排序、跨合同推断和严格AC不可行证书仍未实现。
 
-2026-11-28｜作者确认：物理能力与经济可采购性均未知（信息方案 B）；EV 采用充电时间转移（方案 B）；同意文献调研后的设计方向。\n\n> 2026-11-29 研究定义更新（v0.4）：作者已确认（1）优化目标为完整运行 Episode 内累计激励支付最小化，而非逐时段独立最低支付；（2）运行系统采用 A2，即持续运行直至物理系统达到稳态收敛条件。**资源是否周期性恢复、稳态判据、Episode 停止时间的可计算定义及全周期证书构造仍为 OPEN，作者要求稍后讨论；不得自行假设。** 本次更新仅冻结已明确的方向，不代表新目标/稳态算法已实现或验证。R3 的 20×24 期结果仍是历史开发证据，不是研究时域定义。\n\n本文是唯一现行规范；旧研究方案、修改意见及 R1/R2/R3 实验记录作为历史依据。已确认方向不等于代码已完成或参数已校准。
+2026-11-28｜作者确认：物理能力与经济可采购性均未知（信息方案 B）；EV 采用充电时间转移（方案 B）；同意文献调研后的设计方向。
+
+> 2026-11-29 研究定义更新（v0.4）：作者已确认（1）优化目标为完整运行 Episode 内累计激励支付最小化，而非逐时段独立最低支付；（2）运行系统采用 A2，即持续运行直至物理系统达到稳态收敛条件。**资源是否周期性恢复、稳态判据、Episode 停止时间的可计算定义及全周期证书构造仍为 OPEN，作者要求稍后讨论；不得自行假设。** 本次更新仅冻结已明确的方向，不代表新目标/稳态算法已实现或验证。R3 的 20×24 期结果仍是历史开发证据，不是研究时域定义。
+
+本文是唯一现行规范；旧研究方案、修改意见及 R1/R2/R3 实验记录作为历史依据。已确认方向不等于代码已完成或参数已校准。
 
 ## 1. 研究定位与边界
 
@@ -30,7 +34,7 @@ SOC_{t+1}=SOC_t+\eta^{ch}p^{ch,0}_t\Delta t/E^{bat}-q_t^{act}\Delta t/(\eta^{dis
 检查 SOC、功率界。BESS 不提供可控无功；基线充电的 P/Q 仅计一次。稀缺代理 \(z=(SOC^{max}-SOC)/(SOC^{max}-SOC^{min})\)。
 
 ### CL
-时变生产基线 \(b_t^0\)，削减量受最低生产负荷、最大削减比例、服务上限及剩余预算 \(B_t/\Delta t\) 约束。\(B_{t+1}=B_t-q_t^{act}\Delta t\ge0\)，一天内不恢复，暂不考虑反弹或复杂生产工序。\(z=1-B_t/B_0\)。预算是研究合同/生产约束，不冒称实测疲劳。
+时变生产基线 \(b_t^0\)，削减量受最低生产负荷、最大削减比例、服务上限及剩余预算 \(B_t/\Delta t\) 约束。\(B_{t+1}=B_t-q_t^{act}\Delta t\ge0\)。v0.3 开发模型采用预算只减不恢复的有限期假设；在已确认的 A2 长期运行框架下，CL 预算是否以及如何按生产周期恢复尚未确定，列为 OPEN（见第9节），不得将“一天内不恢复”外推为长期运行模型的冻结规则。\(z=1-B_t/B_0\)。预算是研究合同/生产约束，不冒称实测疲劳。
 
 ### EV：充电时间转移
 逐车接入窗口、额定充电功率、容量、初始及用户目标电量；单节点聚合，独立充电假设或明确共享设施约束。初始无服务计划可行，目标新增电量不再人为规定为完整基线的65–85%。当前合同减少充电：\(p_{v,t}=p^0_{v,t}-q_{v,t}\ge0,\sum_v q_{v,t}=q_{ij,t}\)，实际更新 \(e_{v,t+1}=e_{v,t}+\eta_v p_{v,t}\Delta t\)。离站满足目标，未来允许超过旧基线补充充电但不能超过额定功率与容量，不提供 V2G。开发推荐确定性剩余任务均摊：独立充电时以剩余目标电量/效率/剩余接入时长安排可行基线，不裁剪不可达任务冒充可行；候选削减须满足离站可达性，实际执行后才重排。独立充电时检查 \(e_{v,t}+\eta_v(p^0_{v,t}-q_{v,t})\Delta t+\eta_v P_v^{max}T^{after}_{v,t}\ge e_v^{req}\)，共享设施须验证完整未来计划。目标电量不因采购而下调。紧迫代理 \(z_v=\max(0,e_v^{req}-e_v)/(\eta_v P_v^{max}T_v^{rem})\)，超1为任务不可达。补充充电进入未来内生基线 P/Q，而非提前固定完整资源轨迹。询价不改变计划。
@@ -48,7 +52,7 @@ SOC_{t+1}=SOC_t+\eta^{ch}p^{ch,0}_t\Delta t/E^{bat}-q_t^{act}\Delta t/(\eta^{dis
 
 当前开发限制：作者要求暂不修改四状态 Provider 接口。保留 ACCEPTED/ECONOMIC_REJECT/PHYSICAL_INFEASIBLE/UNRESOLVED 供开发诊断及回归；新在线策略仅使用共同 ACCEPT/REJECT 语义（物理/经济拒绝都为有效拒绝，未决无价格证据），不得利用分类原因直接剪枝或提前终止。该策略隔离为迁移要求，不等于最终二元接口已实现；正式论文实验前另行确认接口迁移及验收。
 
-统一有限网格 \(\Lambda=\{\lambda_{\min}+k\Delta\lambda:k=0,\ldots,K-1\}\)，K 是档数。初始报价等于网格下界为推荐统一口径；0.20 起报、0.05 步长、1.00 上限仅开发示例，正式参数独立校准并冻结，不称市场价格。基础协议逐档涨价、接受锁价、最高档拒绝则合同在网格内不可采购，各期重置。不重复报价、无预设总询价预算；基础协议最多 \(M_t K\) 次有效报价交互，技术失败单独记录及处置。Oracle 与在线共享网格及接受容差。\(p^*=\min\{\lambda\in\Lambda:\lambda\ge\tau\}\)，空集无穷。初始 \(\ell=\lambda_{\min},h=+\infty\)；有效拒绝第k档更新下界至下一档，最高档拒绝退出；接受更新上界并保存实际报价承诺。若所有更低档均已拒绝，则识别最低网格价，不声称识别连续阈值。
+价格域、价格分辨率与实际报价跳步必须分开定义：\(\Lambda\) 是用于复现的有限价格集合，最小分辨率由数值精度/校准确定，实际第 k 次报价跳步应由自适应策略决定，不再把 0.05 作为固定研究规则。0.20 起报、0.05 步长、1.00 上限仅为 v0.3 开发配置，不是市场规则或正式校准值。**自适应粗定位后细化的报价协议尚未冻结**：若首次 ACCEPT 即永久锁价，就不能在接受后继续向下二分；若要细化，必须明确是否允许已接受报价作为有效期内的条件性 standing offer 保留。该承诺语义由作者确认前列为 OPEN。无预设总询价预算；报价上限/最大有效报价数及技术失败处置须在价格域校准时明确。Oracle 与在线必须共享同一价格域、报价规则和接受容差。\(p^*=\min\{\lambda\in\Lambda:\lambda\ge\tau\}\)，空集无穷。初始 \(\ell=\lambda_{\min},h=+\infty\)；有效拒绝第k档更新下界至下一档，最高档拒绝退出；接受更新上界并保存实际报价承诺。若所有更低档均已拒绝，则识别最低网格价，不声称识别连续阈值。
 
 跨合同推断是待证明候选机制：同 Provider、同冻结状态、固定门槛、可行域向下封闭、总成本随数量非减时，扩展最低总补偿 T(q)=C(q)+κ（不可行设无穷）非减。大合同以总支付 S 接受可推出小合同同 S 可接受；小合同在 S 拒绝可推出大合同不超过 S 时拒绝。按总支付转成网格约束，不能直接假设单位价单调。推断接受不构成实际承诺，不可直接用于 U 或授标。EV 费用差/分段模型尤其需检验。证明前关闭；是否跳过已严格推断拒绝档位需明确规则并做公平消融，不擅自改变基础逐档协议。跨期历史可启发排序，不直接收紧严格界。
 
@@ -60,7 +64,7 @@ DSO 用当前公开基线、负荷/DG预测、历史已观察误差修正及公�
 
 ## 6. 滚动执行、累计支付目标与分层证书
 
-在线只从实际接受且有效的合同选择，每 Provider 至多一份，满足定义好的需求和预测 AC 电压约束，目标 \(\min\sum E_{ij}\lambda_{ij}^{acc}y_{ij}\)。接受不等于授标；取消二次经济确认，使用当期有效接受记录授权，未授标不产生支付或服务消耗。主实验全额交付假设；短缺作为异常/鲁棒性测试，分别记录承诺量、交付量、承诺支付和结算规则。
+每期在线决策只从实际接受且有效的合同中选择，每 Provider 每期至多授标一份，满足当期柔性需求和预测 AC 电压约束。接受不等于授标；取消二次经济确认，使用当期有效接受记录授权，未授标不产生支付或服务消耗。定义当期承诺支付为 \(P_t=\sum_{i,j}E_{ijt}\lambda_{ijt}^{award}x_{ijt}\)。**系统级目标是最小化运行至稳态停止时刻的累计支付** \(J(\pi)=\sum_{t=1}^{\tau_{ss}(\pi)}P_t(\pi)\)，其中策略 \(\pi\) 会影响资源状态和停止时刻。每期最低支付只能是阶段成本，不能单独代表全周期最优决策。稳态停止判据、资源恢复机制及是否存在有限 \(\tau_{ss}\) 仍为 OPEN。主实验全额交付假设；短缺作为异常/鲁棒性测试，分别记录承诺量、交付量、承诺支付和结算规则。
 
 F0：满足公开合同域、需求、单授标且未被有效证据排除的乐观组合，允许未知物理/经济不可行合同，不能暗用真实容量。Fnet=F0 减去严格认证 AC 不可行的完整组合。Fstar：同状态、合同域、报价域，真实物理、经济及 AC 可行的 Oracle 组合。FU：实际接受且 AC 已验证组合。要求 \(F_U\subseteq F^\star\subseteq F^{net}\subseteq F^0\)。基础下界 \(L^0=\min_{x\in F^0}\sum E\ell x\)，网络下界同式在 Fnet 上求解；\(U=\min_{x\in F_U}\sum E p^{acc}x\)，空集 U=无穷。Oracle \(P^*=\min_{x\in F^\star}\sum E p^*x\)，仅离线。无穷价格合同剔除，不计算无穷乘零。优化器使用有效全局下界；仅可靠外松弛不可行或其他严格证明才允许 no-good cut，不推广到未经证明的子/超集。普通潮流失败或一次越限不能直接作为严格全域不可行证书。无可靠排除则 Lnet=L0。有效界满足 \(L^0\le L^{net}\le P^*\le U\)，保留有效证据和历史最佳 U，L 单调不降、U 不升；L>U 触发审计。
 
@@ -78,8 +82,27 @@ E0 资源物理、经济、状态冻结、信息隔离、公开上界、EV补充
 
 R3 dynamic_A+r2_seeded 的 20×24 时段数据是历史开发验证批次，不是研究运行时域或 A2 稳态定义。历史批次的采购成功、失败及电压结果按原报告保留；它们只支持对应代码版本、样本和当时模型假设，不能证明 v0.4 的全周期目标、稳态机制或动态证书已经实现/验证。
 
-维持R1/R2/R3三阶段。R3优先迁移信息边界、EV与内生基线、参数来源、P/Q、询价协议及失败诊断，真实运行MATLAB/MATPOWER，保留历史结果。四状态接口暂缓；新策略不依赖原因标签。未冻结：正式经济系数/分布、合同档数、报价参数、PF、数据校准、跨合同推断条件/使用规则、最终排序。不得虚构通过。
+R3 已完成本轮集成审计与对应历史开发验证，但这不等于 v0.4 全周期模型已实现。下一步先完成资源长期运行机制、稳态判据、报价承诺语义和全周期证书的数学审计，再决定 Flexibility 代码改造。四状态接口暂缓；新策略不依赖原因标签。未冻结：资源恢复机制、正式经济系数/分布、合同档数与产品粒度、价格域/分辨率/自适应报价协议、standing-offer 语义、PF、数据校准、跨合同推断条件/使用规则、最终排序和全周期动态证书。不得虚构通过。
 
 文献入口（借鉴思想而非移植公式或证明）：Contract Design for Energy Demand Response https://doi.org/10.24963/ijcai.2017/167；Distribution-Level Flexibility Market for Congestion Management https://doi.org/10.3390/en11051056；Energy Storage State-of-Charge Market Model https://arxiv.org/abs/2207.07221；Integrated demand response considering substitute effect and time-varying response characteristics under incomplete information https://doi.org/10.1016/j.apenergy.2022.120594；Optimizing trading of electric vehicle charging flexibility https://doi.org/10.1016/j.apenergy.2024.125103；Efficient and Effective Budget-Feasible Mechanisms for Submodular Valuations https://doi.org/10.1016/j.artint.2025.104348；A Framework for Offering Short-Term Demand-Side Flexibility to a Flexibility Marketplace https://doi.org/10.3390/en13143612。正式引用前查核原文及适用范围。
 
-### 9.1 作者已确认\n- 系统级目标：最小化运行至稳态停止时刻的累计激励支付，而非逐时段独立最低支付。\n- 运行终止方向：A2，物理系统持续运行直至达到稳态收敛条件。\n\n### 9.2 OPEN：稍后讨论，不得自行假设\n- **资源恢复机制：**BESS 是否按周期/控制策略补充充电；CL 削减预算是否恢复、按何种生产周期恢复；EV 是否由持续到达/离站的新会话构成。作者已明确将“周期性再生还是资源逐渐耗尽”标记为稍后讨论。\n- **稳态判据：**稳态对象是资源状态、状态分布、运行指标还是联合状态；距离/统计量、容差、连续观察窗口、最大运行保护条件及未收敛标签。\n- **停止时刻与证书：**稳态停止时刻 \(\\tau_{ss}\) 如何计算，是否对不同策略采用可比的共同规则；如何构造对策略依赖停止时刻有效的全周期下界/上界。\n- **长期评价：**当前已确认累计支付最小化方向；若 A2 产生无限运行或不存在有限稳态停止时刻，累计总和可能发散，是否需要改为长期平均支付/折扣累计支付必须重新向作者确认，不得自动替换已确认目标。\n- **全周期算法：**滚动前瞻、动态规划、近似价值函数或其他方法均只是候选，尚未选定。\n\n### 9.3 其他尚未冻结事项\n正式经济系数/分布、合同档数、报价域与最小精度、报价跳步策略、首次接受后的承诺语义、PF、数据校准、跨合同推断条件/使用规则、最终排序及全周期证书均待审计或作者确认。\n\n### 9.4 文献入口\n文献入口（借鉴思想而非移植公式或证明）：Contract Design for Energy Demand Response https://doi.org/10.24963/ijcai.2017/167；Distribution-Level Flexibility Market for Congestion Management https://doi.org/10.3390/en11051056；Energy Storage State-of-Charge Market Model https://arxiv.org/abs/2207.07221；Integrated demand response considering substitute effect and time-varying response characteristics under incomplete information https://doi.org/10.1016/j.apenergy.2022.120594；Optimizing trading of electric vehicle charging flexibility https://doi.org/10.1016/j.apenergy.2024.125103；Efficient and Effective Budget-Feasible Mechanisms for Submodular Valuations https://doi.org/10.1016/j.artint.2025.104348；A Framework for Offering Short-Term Demand-Side Flexibility to a Flexibility Marketplace https://doi.org/10.3390/en13143612。正式引用前查核原文及适用范围。\n\n旧版 v0.3 完整内容（历史快照）：https://github.com/Fuyx661/gpt-/blob/a10bc6e4b819d5ce241ec8dac49a207f2c8acef8/research/TSG_Rolling_M_Cert_Unified_Framework.md
+### 9. OPEN事项与决策记录
+
+### 9.1 作者已确认
+- 系统级目标：最小化运行至稳态停止时刻的累计激励支付，而非逐时段独立最低支付。
+- 运行终止方向：A2，物理系统持续运行直至达到稳态收敛条件。
+
+### 9.2 OPEN：稍后讨论，不得自行假设
+- **资源恢复机制：**BESS 是否按周期/控制策略补充充电；CL 削减预算是否恢复、按何种生产周期恢复；EV 是否由持续到达/离站的新会话构成。作者已明确将“周期性再生还是资源逐渐耗尽”标记为稍后讨论。
+- **稳态判据：**稳态对象是资源状态、状态分布、运行指标还是联合状态；距离/统计量、容差、连续观察窗口、最大运行保护条件及未收敛标签。
+- **停止时刻与证书：**稳态停止时刻 \(\\tau_{ss}\) 如何计算，是否对不同策略采用可比的共同规则；如何构造对策略依赖停止时刻有效的全周期下界/上界。
+- **长期评价：**当前已确认累计支付最小化方向；若 A2 产生无限运行或不存在有限稳态停止时刻，累计总和可能发散，是否需要改为长期平均支付/折扣累计支付必须重新向作者确认，不得自动替换已确认目标。
+- **全周期算法：**滚动前瞻、动态规划、近似价值函数或其他方法均只是候选，尚未选定。
+
+### 9.3 其他尚未冻结事项
+正式经济系数/分布、合同档数、报价域与最小精度、报价跳步策略、首次接受后的承诺语义、PF、数据校准、跨合同推断条件/使用规则、最终排序及全周期证书均待审计或作者确认。
+
+### 9.4 文献入口
+文献入口（借鉴思想而非移植公式或证明）：Contract Design for Energy Demand Response https://doi.org/10.24963/ijcai.2017/167；Distribution-Level Flexibility Market for Congestion Management https://doi.org/10.3390/en11051056；Energy Storage State-of-Charge Market Model https://arxiv.org/abs/2207.07221；Integrated demand response considering substitute effect and time-varying response characteristics under incomplete information https://doi.org/10.1016/j.apenergy.2022.120594；Optimizing trading of electric vehicle charging flexibility https://doi.org/10.1016/j.apenergy.2024.125103；Efficient and Effective Budget-Feasible Mechanisms for Submodular Valuations https://doi.org/10.1016/j.artint.2025.104348；A Framework for Offering Short-Term Demand-Side Flexibility to a Flexibility Marketplace https://doi.org/10.3390/en13143612。正式引用前查核原文及适用范围。
+
+旧版 v0.3 完整内容（历史快照）：https://github.com/Fuyx661/gpt-/blob/a10bc6e4b819d5ce241ec8dac49a207f2c8acef8/research/TSG_Rolling_M_Cert_Unified_Framework.md
