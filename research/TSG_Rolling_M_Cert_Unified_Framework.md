@@ -46,7 +46,7 @@ SOC_{t+1}=SOC_t+\eta^{ch}p^{ch,0}_t\Delta t/E^{bat}-q_t^{act}\Delta t/(\eta^{dis
 
 固定状态下扩展阈值
 \[
-\tau_{ij,t}=\begin{cases}(C_{ij,t}+\kappa_i)/E_{ij,t},&q_{ij,t}\in\mathcal Q^P_{i,t},\+\infty,&\text{物理不可履约}.\end{cases}
+\tau_{ij,t}=\begin{cases}(C_{ij,t}+\kappa_i)/E_{ij,t},&q_{ij,t}\in\mathcal Q^P_{i,t},+\infty,&\text{物理不可履约}.\end{cases}
 \]
 有效 ACCEPT 当且仅当物理可行且报价收益减成本不低于固定门槛，否则有效 REJECT。经济与物理拒绝无需区分；技术错误、超时及数值未决不是有效 REJECT。前提为状态和合同冻结、同合同确定单调反馈、接受承诺当期有效、单授标。
 
