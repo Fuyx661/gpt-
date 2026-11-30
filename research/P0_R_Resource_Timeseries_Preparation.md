@@ -1,6 +1,9 @@
 # 资源时序准备：历史开发记录
 
-> **已被[统一研究框架 v0.3](TSG_Rolling_M_Cert_Unified_Framework.md)部分取代。** 下文保留旧实验实际配置及当时计划，非现行要求。真实认证容量公开、EV富余充电削减/禁止超基线补充充电、固定基线和Q、旧报价/确认/预算等不得用于新版正式实验。旧R3已实际运行MATLAB；下方“待运行”是当时状态。新版采用公开额定/基线上界、未知真实能力、EV时间转移和内生基线，三阶段路线不变。详见[R3验收](R3_Closure_Plan.md)。[原始Git版本](https://github.com/Fuyx661/gpt-/blob/a10bc6e4b819d5ce241ec8dac49a207f2c8acef8/research/P0_R_Resource_Timeseries_Preparation.md)。
+> **历史开发记录，不是当前研究规范。** 当前研究定义以[24小时价值驱动合同发现与选择模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)为准。本文仅用于追溯早期资源模型、数据和实现选择；其中旧假设、旧阶段计划和旧参数不得直接当作当前已确认设定。
+
+
+> **已被[统一研究框架 v0.3](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)部分取代。** 下文保留旧实验实际配置及当时计划，非现行要求。真实认证容量公开、EV富余充电削减/禁止超基线补充充电、固定基线和Q、旧报价/确认/预算等不得用于新版正式实验。旧R3已实际运行MATLAB；下方“待运行”是当时状态。新版采用公开额定/基线上界、未知真实能力、EV时间转移和内生基线，三阶段路线不变。详见[R3验收](R3_Closure_Plan.md)。[原始Git版本](https://github.com/Fuyx661/gpt-/blob/a10bc6e4b819d5ce241ec8dac49a207f2c8acef8/research/P0_R_Resource_Timeseries_Preparation.md)。
 
 ---
 
@@ -12,7 +15,7 @@
 
 > 2026-11-28 更新：采用 R1 数学审计、R2 动态时序、R3 实现与综合验证三个阶段；已冻结方案 A 并提交首版可选实现。最新状态见 [R1 资源模型冻结](R1_Dynamic_A_Model_Freeze.md)。以下原路线保留为历史规划，不再作为五阶段执行要求。
 
-> 2026-11-25｜依据 [Rolling M-Cert 统一框架](TSG_Rolling_M_Cert_Unified_Framework.md)。本方案为正式实验前的环境建设路线，具体参数和成本函数尚待审查冻结。
+> 2026-11-25｜依据 [24小时有限时域研究模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。本方案为正式实验前的环境建设路线，具体参数和成本函数尚待审查冻结。
 
 ## 1. 目标
 
