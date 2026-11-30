@@ -171,3 +171,9 @@ DP/MDP 的主要困难是状态维度、报价/合同组合动作空间、私有
 5. **Kordonis, I., Charalampidis, A. C., & Haessig, P. (2021).** “Approximately Optimal Control of MDPs over a Long Operation-Dependent Time Horizon and Application to Battery Energy Storage Systems.” 讨论长运行时域下 BESS 的平均成本 MDP 与近似控制，适合作为长期运行方向的理论入口。
 
 **边界声明：**上述文献证明 DP、MDP、终端价值和多时间尺度优化在能源系统中有成熟研究基础，但不证明它们可以不经修改直接解决本研究的私有信息、有限 ACCEPT/REJECT 反馈、异质 Provider 合同搜索和 AC 网络联合约束问题。该文件仅保存未来想法。
+
+## 8. 马尔可夫、HMM 与 POMDP 专题讨论
+
+**专题记录：**[idea/马尔可夫/README.md](idea/马尔可夫/README.md)。
+
+该目录整理 Markov 状态转移、MDP/DP、HMM、POMDP 在当前24小时柔性采购问题中的适用性、综合接受边界学习、信息结构和决策时序。它是本文件的专题补充，不代表当前论文已经选择完整 MDP、HMM 或 POMDP 作为主算法。当前研究定义仍以 `research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md` 为准。
