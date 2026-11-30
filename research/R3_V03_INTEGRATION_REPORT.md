@@ -1,5 +1,8 @@
 # R3 v0.3 集成审计、修改与综合验证
 
+> 2026-11-30 当前代码再验收：[兼容修复、实测结果及模型状态](R3_V03_ACCEPTANCE_2026-11-30.md)。Flexibility `c815ff3` 修复历史协议分派和 v0.3 结果结构缺字段，重新实际完成六项回归、20 种子三资源场景、960 期闭环和 140 次固定状态运行；两种顺序各 114 期采购失败、177 期实际电压违规，均保留。两库结果在独立分支保存，main 未合并。下文为 2026-11-29 历史批次；当前统一框架是 v0.6，本附件 v0.3 验收不等于完整 Rolling M-Cert 验证。
+
+
 2026-11-29。唯一规范仍是 [7bb1f69 的统一框架 v0.3](https://github.com/Fuyx661/gpt-/blob/7bb1f69c9bb306f4c8af4a00aea95082c74a27ec/research/TSG_Rolling_M_Cert_Unified_Framework.md)。本轮属于R3修复与验证，不增加阶段、不作正式算法优越性研究。
 
 实现提交：[Flexibility 0dd702c0747789f7d7fc36ebefef0a379818ad51](https://github.com/Fuyx661/Flexibility/commit/0dd702c0747789f7d7fc36ebefef0a379818ad51)。完整报告、源代码定位、真实MATLAB日志、参数登记、诊断表及无损episode归档均在 [R3_V03_INTEGRATION_REPORT.md](https://github.com/Fuyx661/Flexibility/blob/0dd702c0747789f7d7fc36ebefef0a379818ad51/R3_V03_INTEGRATION_REPORT.md) 和 [证据目录](https://github.com/Fuyx661/Flexibility/tree/0dd702c0747789f7d7fc36ebefef0a379818ad51/artifacts/r3_v03_integration)。历史338797a及更早结果保留，原工作树44项未提交内容未覆盖。
