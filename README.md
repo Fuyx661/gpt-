@@ -2,31 +2,33 @@
 
 用于保存与 GPT 交流中产生的有价值内容，将重要讨论沉淀为可检索、可复用的个人知识。
 
-## 收录内容
+## 当前 TSG 研究主线
 
-- **研究与学习：** 研究思路、论文讨论、知识总结。
-- **技术与开发：** 代码问题、技术方案、工作流程。
-- **思考与决策：** 重要观点、问题分析、决策记录。
-- **提示词与经验：** 可复用的提示词、方法和实践经验。
+**研究背景：**协调 BESS、CL、EV 三类异质资源在连续24个小时内的采购决策，降低全天累计激励支付。
 
-## 收录原则
+**当前核心研究问题：**在 Provider 私有物理能力、履约成本和接受门槛不公开、DSO 只能获得有限 ACCEPT/REJECT 反馈的条件下，如何发现、评估和选择有价值的候选合同。
 
-优先保存有长期参考价值的对话与结论，不追求完整记录所有聊天。整理时尽量保留必要背景、关键讨论、最终结论和待办事项。
+- **唯一现行研究定义：**[24小时价值驱动合同发现与选择：数学模型和实验方案](research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。24小时、1小时粒度和全天累计激励支付目标已确认；合同价值函数、询价与授标两层机制、日级前瞻算法和证书仍为 OPEN。
+- **Provider 私有成本子模型：**[24小时采购中的私有成本与状态相关接受门槛](research/TSG_Dynamic_Participation_Cost_Model.md)。成本公式和参数仍需审计与校准。
+- **OPEN 问题：**[24小时价值驱动合同选择的待决事项](question/README.md)，包括最终合同组合选择、下一次询价对象选择、日级 Oracle 和终端边界。
+- **最接近的合同组合研究：**Essayeh et al. (2025), [Optimising flexibility procurement in local flexibility markets under stochastic availability of participants](https://doi.org/10.1016/j.segan.2025.102061)。必须进行逐项对比，不得把已知报价下的最低成本组合选择本身作为创新。
+- **未来方法想法：**[idea.md](idea.md) 保留有限时域 DP、MDP/POMDP 等备选工具；这些不是当前已选算法。
 
-## 仓库治理规则
+## 历史实现与实验记录
 
-- [仓库研究规范与内容治理规则](REPOSITORY_GOVERNANCE.md)：新决定与旧内容冲突时，必须修改或删除过时的现行表述；不得并列保留互相矛盾的现行方案。历史实验事实可以保留，但必须明确标为历史记录。
-- 对不确定且会影响研究定义的事项，必须先询问作者，不得擅自冻结。
-- 研究规范、代码实现、实验验证必须分别标记，不能相互替代。
+以下文件保留早期资源建模、数据准备和 R3/v0.3 MATLAB 验证证据。它们是历史实现/实验记录，不是当前价值驱动合同选择算法的实现证明：
 
-## 当前 TSG 研究入口
+- [R3 综合验证与问题修复](research/R3_Closure_Plan.md)
+- [R3 v0.3 集成报告](research/R3_V03_INTEGRATION_REPORT.md)
+- [R3 资源修复报告](research/R3_RESOURCE_REMEDIATION_REPORT.md)
+- [R3 资源验证报告](research/R3_RESOURCE_VALIDATION_REPORT.md)
+- [资源时序准备历史记录](research/P0_R_Resource_Timeseries_Preparation.md)
+- [R1 资源模型历史记录](research/R1_Dynamic_A_Model_Freeze.md)
+- [R2 数据设计历史记录](research/R2_Dynamic_A_Data_Design.md)
 
-- **[24小时有限时域数学模型与实验方案（v0.1）](research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)：当前时域决定的主记录。** 作者已确认24小时、1小时粒度，以全天累计激励支付为系统级目标；日末边界、跨时段协调算法、日级证书仍待审议；本轮未修改 MATLAB。
-- [Rolling M-Cert 统一研究框架 v0.6（历史基础）](research/TSG_Rolling_M_Cert_Unified_Framework.md)：保留 Provider、有限反馈、合同、FNA 和网络建模基础；其中 A2 长期稳态时域已被 2026-11-30 的24小时决定 supersede。
-- [A2 审计遗留问题与研究 OPEN 问题](question/README.md)：更新后的查询停止、日级证书和终端边界问题索引。
-- [R3 综合修复与验收](research/R3_Closure_Plan.md)：R3 实现和验证记录。
-- [TSG 研究设计修订讨论（2026-11-29）](research/TSG_DESIGN_REVIEW_2026-11-29.md)：记录24小时决定之前的设计讨论，作为历史背景。
-- [R3 v0.3 集成审计与综合验证（2026-11-29）](research/R3_V03_INTEGRATION_REPORT.md)：历史开发批次的实际实现与测试证据；不证明新的日级优化算法已经实现。
-- [idea.md：DP、MDP、POMDP 与跨期价值建模](idea.md)：保留未来可研究的动态规划、长期平均成本和部分可观测决策想法；不代表当前论文已采用完整 DP/MDP。
+## 仓库治理
 
-R1/R2/R3 历史记录用于复现当时的模型、代码和实验，不自动构成当前研究要求。
+- [仓库研究规范与内容治理规则](REPOSITORY_GOVERNANCE.md)：当前唯一研究定义以24小时价值驱动合同选择模型为准；旧方案只能作为历史证据。
+- 只有作者明确确认的事项才能标为 CONFIRMED；研究设想、模型公式和算法方案必须区分 PROVISIONAL、OPEN、IMPLEMENTED 和 VERIFIED。
+- 失败样本、网络违规和不利结果必须保留；不能把采购失败导致的低支付当成算法优势。
+- 本轮清理记录：[2026-11-30 当前研究范围清理报告](research/2026-11-30_RESEARCH_SCOPE_CLEANUP.md)。
