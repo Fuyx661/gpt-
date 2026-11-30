@@ -1,6 +1,9 @@
 # R3 v0.3 集成审计、修改与综合验证
 
-2026-11-29。唯一规范仍是 [7bb1f69 的统一框架 v0.3](https://github.com/Fuyx661/gpt-/blob/7bb1f69c9bb306f4c8af4a00aea95082c74a27ec/research/TSG_Rolling_M_Cert_Unified_Framework.md)。本轮属于R3修复与验证，不增加阶段、不作正式算法优越性研究。
+> **历史实现/实验记录。** 本文件记录 R3/v0.3 资源环境、逐小时采购搜索和 MATLAB 验证，不是当前24小时价值驱动合同发现与选择算法的实现或优越性证据。当前研究定义见[24小时价值驱动合同发现与选择模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。原始失败、网络越限和适用边界按历史事实保留。
+
+
+2026-11-29。唯一规范仍是 [7bb1f69 的统一框架 v0.3](https://github.com/Fuyx661/gpt-/blob/7bb1f69c9bb306f4c8af4a00aea95082c74a27ec/research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。本轮属于R3修复与验证，不增加阶段、不作正式算法优越性研究。
 
 实现提交：[Flexibility 0dd702c0747789f7d7fc36ebefef0a379818ad51](https://github.com/Fuyx661/Flexibility/commit/0dd702c0747789f7d7fc36ebefef0a379818ad51)。完整报告、源代码定位、真实MATLAB日志、参数登记、诊断表及无损episode归档均在 [R3_V03_INTEGRATION_REPORT.md](https://github.com/Fuyx661/Flexibility/blob/0dd702c0747789f7d7fc36ebefef0a379818ad51/R3_V03_INTEGRATION_REPORT.md) 和 [证据目录](https://github.com/Fuyx661/Flexibility/tree/0dd702c0747789f7d7fc36ebefef0a379818ad51/artifacts/r3_v03_integration)。历史338797a及更早结果保留，原工作树44项未提交内容未覆盖。
 

@@ -2,9 +2,9 @@
 
 **记录日期：2026-11-30**  
 **状态：FUTURE IDEA — 暂不纳入当前论文主模型，不代表作者已选择或批准实现。**  
-**关联研究：**[Rolling M-Cert 统一研究框架 v0.6](research/TSG_Rolling_M_Cert_Unified_Framework.md)。
+**关联研究：**[24小时价值驱动合同发现与选择模型](research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。
 
-> 本文件用于保留未来可能采用的数学工具和研究方向。当前论文仍以已确认的研究框架为准。本文件不修改 v0.6，不授权修改 Flexibility MATLAB 代码，也不表示 DP/MDP 已经实现。
+> 本文件仅保留未来可能采用的数学工具和研究方向。当前论文以24小时价值驱动合同发现与选择模型为准。本文件不表示作者已经选择 DP/MDP/POMDP，也不代表这些方法已实现。
 
 ## 1. 为什么保留这个想法
 

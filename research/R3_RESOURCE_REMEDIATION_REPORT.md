@@ -1,5 +1,8 @@
 # R3 综合修复与 v0.3 资源/信息模型验收记录
 
+> **历史实现/实验记录。** 本文件记录 R3/v0.3 资源环境、逐小时采购搜索和 MATLAB 验证，不是当前24小时价值驱动合同发现与选择算法的实现或优越性证据。当前研究定义见[24小时价值驱动合同发现与选择模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。原始失败、网络越限和适用边界按历史事实保留。
+
+
 2026-11-28。代码与全部证据已提交 [Flexibility 338797a](https://github.com/Fuyx661/Flexibility/commit/338797a62d5024cd30ef3429298f30a16a2e5225)；[完整修复报告](https://github.com/Fuyx661/Flexibility/blob/338797a62d5024cd30ef3429298f30a16a2e5225/R3_RESOURCE_REMEDIATION_REPORT.md)、[参数来源登记](https://github.com/Fuyx661/Flexibility/blob/338797a62d5024cd30ef3429298f30a16a2e5225/resource_parameter_registry.csv)、[1,440 条网络诊断](https://github.com/Fuyx661/Flexibility/blob/338797a62d5024cd30ef3429298f30a16a2e5225/network_failure_diagnosis.csv)、[源码/产物 SHA-256](https://github.com/Fuyx661/Flexibility/blob/338797a62d5024cd30ef3429298f30a16a2e5225/artifacts/r3_remediation/manifest.json)。
 
 本次先完成原 R1/R2 物理模型的配对修复，随后作者明确授权“同时实施 v0.3 新物理与信息模型”。两组结果分别保存，不将旧实验换名为 v0.3，也不作算法优越性研究。原工作树未提交内容和第一轮不利结果保留。
