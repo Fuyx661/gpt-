@@ -12,7 +12,7 @@
 - **Provider 私有成本子模型：**[24小时采购中的私有成本与状态相关接受门槛](research/TSG_Dynamic_Participation_Cost_Model.md)。成本公式和参数仍需审计与校准。
 - **OPEN 问题：**[24小时价值驱动合同选择的待决事项](question/README.md)，包括最终合同组合选择、下一次询价对象选择、日级 Oracle 和终端边界。
 - **最接近的合同组合研究：**Essayeh et al. (2025), [Optimising flexibility procurement in local flexibility markets under stochastic availability of participants](https://doi.org/10.1016/j.segan.2025.102061)。必须进行逐项对比，不得把已知报价下的最低成本组合选择本身作为创新。
-- **未来方法想法：**[idea.md](idea.md) 保留有限时域 DP、MDP/POMDP 等备选工具；这些不是当前已选算法。
+- **未来方法想法：**[idea.md](idea.md) 保留有限时域 DP、MDP/POMDP 等备选工具；[马尔可夫专题讨论](idea/马尔可夫/README.md) 记录 Markov、HMM、POMDP 与24小时柔性采购的适用性；这些不是当前已选算法。
 
 ## 历史实现与实验记录
 
