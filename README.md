@@ -19,15 +19,14 @@
 - 对不确定且会影响研究定义的事项，必须先询问作者，不得擅自冻结。
 - 研究规范、代码实现、实验验证必须分别标记，不能相互替代。
 
-## 当前研究入口
+## 当前 TSG 研究入口
 
-- [Rolling M-Cert 统一研究框架 v0.6](research/TSG_Rolling_M_Cert_Unified_Framework.md)：唯一现行规范；已纳入累计支付目标、A2 稳态运行方向，以及 C+A 自适应机制（个体报价金额只由自身反馈更新；跨 Provider 反馈只影响询价调度）；资源恢复机制、稳态判据、个体报价更新函数和全局调度规则仍为 OPEN。
-- [A2 审计遗留问题](question/README.md)：记录 A2 尚待验证事项与适用边界；不构成第二套现行规范。
+- **[24小时有限时域数学模型与实验方案（v0.1）](research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)：当前时域决定的主记录。** 作者已确认24小时、1小时粒度，以全天累计激励支付为系统级目标；日末边界、跨时段协调算法、日级证书仍待审议；本轮未修改 MATLAB。
+- [Rolling M-Cert 统一研究框架 v0.6（历史基础）](research/TSG_Rolling_M_Cert_Unified_Framework.md)：保留 Provider、有限反馈、合同、FNA 和网络建模基础；其中 A2 长期稳态时域已被 2026-11-30 的24小时决定 supersede。
+- [A2 审计遗留问题与研究 OPEN 问题](question/README.md)：更新后的查询停止、日级证书和终端边界问题索引。
 - [R3 综合修复与验收](research/R3_Closure_Plan.md)：R3 实现和验证记录。
-- [TSG 研究设计修订讨论（2026-11-29）](research/TSG_DESIGN_REVIEW_2026-11-29.md)：记录运行时域、累计支付目标、自适应报价、合同粒度及局部/全局支付证书的修订依据；不是第二套现行规范。
-- [R3 v0.3 集成审计与综合验证（2026-11-29）](research/R3_V03_INTEGRATION_REPORT.md)：历史开发批次的实际实现与测试证据；不能证明后续修订机制已经实现。
-- R1/R2/R3 历史记录用于复现当时的模型、代码和实验，不自动构成当前研究要求。
+- [TSG 研究设计修订讨论（2026-11-29）](research/TSG_DESIGN_REVIEW_2026-11-29.md)：记录24小时决定之前的设计讨论，作为历史背景。
+- [R3 v0.3 集成审计与综合验证（2026-11-29）](research/R3_V03_INTEGRATION_REPORT.md)：历史开发批次的实际实现与测试证据；不证明新的日级优化算法已经实现。
+- [idea.md：DP、MDP、POMDP 与跨期价值建模](idea.md)：保留未来可研究的动态规划、长期平均成本和部分可观测决策想法；不代表当前论文已采用完整 DP/MDP。
 
-## Future ideas（非当前研究决定）
-
-- [idea.md：DP、MDP、POMDP 与跨期价值建模](idea.md)：保留未来可能研究的动态规划、马尔可夫决策过程、部分可观测信息和终端价值方法；不属于当前论文已确认方案。
+R1/R2/R3 历史记录用于复现当时的模型、代码和实验，不自动构成当前研究要求。
