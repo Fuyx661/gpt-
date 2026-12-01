@@ -3,20 +3,20 @@
 **日期：2026-12-01｜版本：v1.0（研究设计，尚未实现）**  
 **主规范：**[24小时有限时域数学模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。  
 **作者确认（2026-11-30）：**方案 C——Provider 每小时申报聚合可用柔性，DSO 结合历史实际履约记录评价可靠性；不公开内部真实状态和私有成本，询价仍使用 ACCEPT/REJECT。  
-**状态说明：**信息权限与方案 C 为 CONFIRMED；本文件给出的时序和符号为正式设计接口，具体申报规则、可靠性估计器、风险约束、结算、合同价值和算法为 PROVISIONAL/OPEN；不代表代码已实现。
+**状态说明：**信息权限与方案 C、基线式向上柔性产品 A 为 CONFIRMED；具体 Baseline 生成责任、可靠性估计器、风险约束、结算、合同价值和算法仍为 PROVISIONAL/OPEN；不代表代码已实现。Stage 2.3 细化见[Baseline-based Declaration & Reliability Model](TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。
 
 ## 1. 研究边界
 
 连续24小时，$t=1,\ldots,24$，$\Delta t=1$ h；BESS、CL、EV Aggregator 自主参与。每小时独立询价和授标，每 Provider 每小时最多授标一份合同；真实状态跨小时演化。DSO 目标仍是在服务需求、资源可行性与网络安全要求下尽可能降低全天累计激励支付。
 
-方案 C 不等于公开真实能力，不等于申报即无条件承诺，也不等于 DSO 掌握未来24小时申报。可靠性评价用于决策，不自动保证履约或真实申报。授标合同的履约责任与结算规则另行确定。
+方案 C 不等于公开真实能力，不等于申报即无条件承诺，也不等于 DSO 掌握未来24小时申报。服务产品采用基线式向上有功柔性：Provider 提交当小时聚合 PCC Baseline P/Q 与相对于该 Baseline 的柔性申报；当前小时 Baseline 在询价前冻结。可靠性评价用于决策，不自动保证履约或真实申报。授标合同的履约责任与结算规则另行确定。
 
 ## 2. 主体与信息权限
 
 | 信息 | DSO 采购前 | Provider | 仿真执行器/离线 Oracle |
 |---|---|---|---|
 | 资源身份、类型、节点、登记服务功率上界、公开技术限制 | 可见 | 自身可见 | 可见 |
-| 当小时聚合基线 P/Q（申报或允许的预测）、登记 PF | 可见 | 自身可见 | 可见 |
+| 当小时聚合 PCC Baseline P/Q（按约定 Nominal Forecast 方法提交并在询价前冻结） | 可见 | Provider 内部生成，仅提交聚合值 | 可见 |
 | 当小时申报柔性功率 $\bar Q_{i,t}$ | 可见 | 自主生成 | 可见 |
 | 真实可履约能力 $Q^{true}_{i,t}$ | 不直接可见 | 自身掌握/计算 | 可见 |
 | BESS SOC、内部能量与运行计划 | 不直接可见 | 自身掌握 | 可见 |
@@ -47,7 +47,7 @@ $$
 $$
 具体合同数量网格、是否允许对申报外能力询价为 OPEN；若申报为零，按上述候选规则不生成正合同。申报范围限制不证明其中每份合同都可履约。
 
-设 $Z^{pub}$ 为公开登记信息，$M_t^{pre}$ 为决策前已获计量/运行数据，$\widehat W_{t:24|t}$ 为当时可获得的预测（不含未来实际扰动），$B_t^{pub}$ 为当前公开基线，$H_{<t}$ 为过去各小时的合法观测记录。定义：
+设 $Z^{pub}$ 为公开登记信息，$M_t^{pre}$ 为决策前已获计量/运行数据，$\widehat W_{t:24|t}$ 为当时可获得的预测（不含未来实际扰动），$B_{i,t}^{decl}$ 为 Provider 提交并在询价前冻结的聚合 PCC Baseline P/Q，$H_{<t}$ 为过去各小时的合法观测记录。定义：
 $$
 \mathcal I_{t,0}=\sigma(Z^{pub},M_t^{pre},\widehat W_{t:24|t},B_t^{pub},\bar{\mathbf Q}_t,H_{<t}).
 $$
@@ -142,6 +142,8 @@ Award Value 与 Query Value 分开。授标评价考虑锁定支付、可靠交�
 - 询价域、收敛阈值、执行失败处理及运行时限。
 
 ## 11. 文献与适用边界
+
+- 当前产品定义和 Baseline/申报/计量接口见[Stage 2.3 专项模型](TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。Baseline 推荐由 Provider 内部按 Nominal Forecast 规则生成并提交聚合 P/Q，DSO 不读取设备级私有状态；该责任分配仍待作者确认。
 
 - Essayeh, Savelli and Morstyn (2025), *Optimising flexibility procurement in local flexibility markets under stochastic availability of participants*, DOI: [10.1016/j.segan.2025.102061](https://doi.org/10.1016/j.segan.2025.102061)。作为申报/随机可用性、成本—可靠性组合优化的重点对照；可靠性评价本身不能宣称为新贡献。需进一步逐项审查其市场时域、报价、履约和信息边界。
 - Laur et al. (2020), *Optimal Procurement of Flexibility Services within Electricity Distribution Networks*, DOI: [10.1016/j.ejor.2018.11.031](https://doi.org/10.1016/j.ejor.2018.11.031)。多阶段柔性采购与不确定性背景，不代表已解决本研究二元询价。
