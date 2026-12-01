@@ -89,7 +89,7 @@ z_{v,t}^{EV}=
 \end{cases}
 \]
 
-DSO 不知道真实 \(s_{i,t}\)、\(\theta_i\)、\(C_{ij,t}\) 或 \(\tau_{ij,t}^{eff}\)，只获得合同层面的 ACCEPT/REJECT。技术错误、超时和数值未决不能伪装为 REJECT。
+DSO 不知道真实 \(s_{i,t}\)、\(\theta_i\)、\(C_{ij,t}\) 或 \(\tau_{ij,t}^{eff}\)，方案 C 下可获得每小时聚合申报和历史履约记录，但询价反馈本身仍仅为合同层面的 ACCEPT/REJECT。详见[信息结构与决策时序](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)。申报不保证物理可行；履约可靠性与接受概率分离，实际结算对接受规则的影响仍 OPEN。技术错误、超时和数值未决不能伪装为 REJECT。
 
 该二元反馈不能直接区分物理不可履约和经济门槛过高。只有在固定状态、同一合同及价格单调等条件经过证明时，才可以进一步解释反馈形成的价格区间。
 
