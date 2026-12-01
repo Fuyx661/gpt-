@@ -1,7 +1,7 @@
 # Stage 2.3：Baseline-based Flexibility Declaration & Reliability Modeling
 
-**日期：2026-12-01｜版本：v1.0（模型设计，未实现）**  
-**用户已确认：**采用方案 A——基线式柔性服务产品；沿用方案 C——Provider 每小时申报聚合可用柔性，DSO 根据历史实际履约评价可靠性。  
+**日期：2026-12-01｜版本：v1.1（模型设计，未实现）**  
+**用户已确认：**采用方案 A——基线式柔性服务产品；沿用方案 C——Provider 每小时申报聚合可用柔性，DSO 根据历史实际履约评价可靠性；DSO 主动设计合同并获得 ACCEPT/REJECT；Query 与 Award 联合研究。  
 **关联规范：**[24小时有限时域模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)、[Information Structure & Decision Timeline](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)、[Provider 私有成本模型](TSG_Dynamic_Participation_Cost_Model.md)。  
 **重要边界：**本文件细化服务产品、基线、申报、计量和可靠性接口，不修改 MATLAB 代码；可靠性估计器、执行扰动分布、结算和日级风险约束仍为 OPEN。
 
@@ -21,6 +21,17 @@
 - 实际交付：按事前冻结的 Baseline 与执行后并网点计量功率计算。
 
 本产品定义不意味着基线误差、策略性申报或履约风险已解决。
+
+### 1.3 合同由谁设计、如何响应（2026-12-01 作者确认）
+
+采用“Provider 申报 + DSO 设计合同”的交互方式：
+1. Provider 先提交当小时聚合 Baseline P/Q 与聚合向上柔性申报量。
+2. DSO 结合登记服务上界、申报值和历史实际履约记录，生成候选合同数量，并决定具体合同数量 \(q_{ij,t}\) 与激励报价 \(\lambda_{ij,t}\)。
+3. DSO 选择询价对象并发出具体合同报价；Provider 根据私有真实状态、履约成本和最低净收益要求返回 ACCEPT/REJECT。
+4. 有效 ACCEPT 锁定当期报价并进入候选授标集合，但不意味着该合同自动授标；DSO 从已接受合同中优化选择最终组合。
+5. 最终授标并执行后，按冻结 Baseline 和实际计量记录履约；历史实际交付用于后续可靠性评价。
+
+这以“DSO 设计合同、Provider 接受/拒绝”为主，吸收 Provider 主动申报聚合可用能力的信息；不是 Provider 主动提交完整价格报价表。申报可靠性采用方案 C：既不是无条件保证，也不是仅供参考。申报偏差、可靠性估计器、风险约束、欠交付结算与责任分配仍 OPEN。
 
 ### 1.2 当前研究的信息边界
 
