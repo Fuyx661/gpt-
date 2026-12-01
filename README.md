@@ -6,9 +6,10 @@
 
 **研究背景：**协调 BESS、CL、EV 三类异质资源在连续24个小时内的采购决策，降低全天累计激励支付。
 
-**当前核心研究问题：**在 Provider 私有物理能力、履约成本和接受门槛不公开、DSO 只能获得有限 ACCEPT/REJECT 反馈的条件下，如何发现、评估和选择有价值的候选合同。
+**当前核心研究问题：**在 Provider 每小时申报聚合可用柔性、DSO 利用历史履约评价可靠性（方案 C），但真实物理能力、履约成本和接受门槛不公开、询价仅返回 ACCEPT/REJECT 的条件下，如何发现、评估和选择有价值的候选合同。
 
 - **唯一现行研究定义：**[24小时价值驱动合同发现与选择：数学模型和实验方案](research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。24小时、1小时粒度和全天累计激励支付目标已确认；合同价值函数、询价与授标两层机制、日级前瞻算法和证书仍为 OPEN。
+- **信息结构与决策时序（方案 C）：**[Information Structure & Decision Timeline](research/TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)。每小时聚合申报与历史履约评价已确认；具体可靠性估计、申报机制、风险约束和结算仍为 OPEN。
 - **Provider 私有成本子模型：**[24小时采购中的私有成本与状态相关接受门槛](research/TSG_Dynamic_Participation_Cost_Model.md)。成本公式和参数仍需审计与校准。
 - **OPEN 问题：**[24小时价值驱动合同选择的待决事项](question/README.md)，包括最终合同组合选择、下一次询价对象选择、日级 Oracle 和终端边界。
 - **最接近的合同组合研究：**Essayeh et al. (2025), [Optimising flexibility procurement in local flexibility markets under stochastic availability of participants](https://doi.org/10.1016/j.segan.2025.102061)。必须进行逐项对比，不得把已知报价下的最低成本组合选择本身作为创新。
