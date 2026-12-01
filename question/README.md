@@ -9,14 +9,14 @@
 - 系统级目标为满足24小时各时段服务需求和 AC 网络约束下的全天累计激励支付。
 - 每小时独立询价、独立授标；BESS SOC、CL 预算和 EV 任务跨小时连续演化。
 - 全天在第24小时执行完成后结束，不再使用长期稳态收敛作为当前论文停止条件。
-- 信息结构：已选方案 C（每小时聚合申报 + 历史履约可靠性评价），详见[Information Structure & Decision Timeline](../research/TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)；内部状态与成本仍私有，询价仅返回二元反馈。
+- 信息结构：已选方案 C（每小时聚合申报 + 历史履约可靠性评价）；DSO 设计合同，Provider 返回 ACCEPT/REJECT；Query 与 Award 联合研究。详见[Information Structure & Decision Timeline](../research/TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)；内部状态与成本仍私有。
 - 服务产品：已选择方案 A（基线式、单方向向上有功柔性）；Stage 2.3 的 Baseline、申报、计量和可靠性接口见[专项模型](../research/TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。
 - MATLAB 代码本轮未修改。
 
 ## P0：核心研究问题必须先明确
 
 - **Q12 合同价值定义：**合同价值不能等同于最低报价或最大容量。需要明确它如何反映当期需求、AC 网络可行性、与其他合同的组合关系、资源状态消耗及24小时累计支付。
-- **Q13 两层合同决策：**区分“从已接受合同中选择最终授标组合”与“选择下一份最值得询问的合同”。作者尚未确认只研究其中一层还是联合研究。
+- **Q13 两层合同决策（研究方向已确认）：**联合研究“选择下一份 DSO 设计的候选合同进行询价”与“从有效 ACCEPT 合同中选择最终授标组合”。两层保持不同决策语义，通过同一个24小时目标和跨时段状态演化协调；Award Value、Query Value 的严格定义及协调算法仍 OPEN。
 - **Q14 询价价值的信息基础：**当前没有确认接受概率先验。若采用期望 Query Value，必须建立并验证概率模型；否则研究不依赖概率先验的界改善或鲁棒评分。
 - **Q15 最接近论文对比：**重点精读 Essayeh et al. (2025) 的已知报价/随机可用性合同组合优化，并与有限反馈 posted-price 采购文献进行交叉比较。
 
