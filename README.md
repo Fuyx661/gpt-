@@ -9,6 +9,7 @@
 **当前核心研究问题：**在 Provider 每小时申报聚合可用柔性、DSO 利用历史履约评价可靠性（方案 C），但真实物理能力、履约成本和接受门槛不公开、询价仅返回 ACCEPT/REJECT 的条件下，如何发现、评估和选择有价值的候选合同。
 
 - **唯一现行研究定义：**[24小时价值驱动合同发现与选择：数学模型和实验方案](research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。24小时、1小时粒度和全天累计激励支付目标已确认；合同价值函数、询价与授标两层机制、日级前瞻算法和证书仍为 OPEN。
+- **Stage 2.3（方案 A + C）：**[Baseline-based Flexibility Declaration & Reliability Modeling](research/TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。已选择基线式向上柔性产品；名义预测基线、申报、计量和可靠性接口已细化，基线责任方、可靠性估计器、欠交付结算仍 OPEN。
 - **信息结构与决策时序（方案 C）：**[Information Structure & Decision Timeline](research/TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)。每小时聚合申报与历史履约评价已确认；具体可靠性估计、申报机制、风险约束和结算仍为 OPEN。
 - **Provider 私有成本子模型：**[24小时采购中的私有成本与状态相关接受门槛](research/TSG_Dynamic_Participation_Cost_Model.md)。成本公式和参数仍需审计与校准。
 - **OPEN 问题：**[24小时价值驱动合同选择的待决事项](question/README.md)，包括最终合同组合选择、下一次询价对象选择、日级 Oracle 和终端边界。
