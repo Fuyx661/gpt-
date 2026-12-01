@@ -15,6 +15,7 @@
 - **资源：**BESS、CL、EV Aggregator，物理状态跨小时连续演化。
 - **信息边界（方案 C，2026-11-30 作者确认）：**DSO 每小时获得 Provider 申报的聚合可用柔性，并利用历史实际交付评价可靠性；不直接知道真实物理能力、内部状态、真实成本和接受门槛。申报不等于真实能力或无条件履约保证。详细权限及决策时序见[Information Structure & Decision Timeline](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)；申报生成、可靠性估计、风险约束和部分交付结算仍 OPEN。
 - **反馈：**在线询价使用 ACCEPT/REJECT；技术错误、超时和数值未决不能伪装成 REJECT。
+- **服务产品（2026-12-01 作者确认方案 A）：**采用基线式、单方向向上有功柔性。Provider 提交当小时聚合 PCC Baseline P/Q 和相对 Baseline 的最大1小时柔性申报；实际交付按冻结 Baseline 与执行后计量功率的偏差计算。Baseline 生成责任、可靠性估计和欠交付结算仍 OPEN，详见[Stage 2.3](TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。
 - **系统级经济目标：**在满足全天服务需求、Provider 物理可行性和逐小时 AC 网络安全的前提下，最小化 24 小时累计激励支付。
 - **不预设总询价预算：**询价次数是效率指标；单小时搜索按局部停止条件或有效查询机会耗尽终止。有限价格域和禁止重复报价可给出结构性查询上界。
 - **本次不做：**不改 MATLAB、不声称现有 R3 已实现全天全局优化、不将逐小时 GAP 解释成日级最优证书。
