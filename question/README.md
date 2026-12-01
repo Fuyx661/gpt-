@@ -10,6 +10,7 @@
 - 每小时独立询价、独立授标；BESS SOC、CL 预算和 EV 任务跨小时连续演化。
 - 全天在第24小时执行完成后结束，不再使用长期稳态收敛作为当前论文停止条件。
 - 信息结构：已选方案 C（每小时聚合申报 + 历史履约可靠性评价），详见[Information Structure & Decision Timeline](../research/TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)；内部状态与成本仍私有，询价仅返回二元反馈。
+- 服务产品：已选择方案 A（基线式、单方向向上有功柔性）；Stage 2.3 的 Baseline、申报、计量和可靠性接口见[专项模型](../research/TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。
 - MATLAB 代码本轮未修改。
 
 ## P0：核心研究问题必须先明确
