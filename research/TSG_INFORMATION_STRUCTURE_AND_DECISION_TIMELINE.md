@@ -1,9 +1,9 @@
 # Information Structure & Decision Timeline（信息结构与决策时序）
 
-**日期：2026-12-01｜版本：v1.1（研究设计，尚未实现）**  
+**日期：2026-12-02｜版本：v1.2（研究设计，尚未实现）**  
 **主规范：**[24小时有限时域数学模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。  
 **作者确认：**方案 C——Provider 每小时申报聚合可用柔性，DSO 结合历史实际履约记录评价可靠性；以 DSO 主动设计合同、Provider 返回 ACCEPT/REJECT 为主交互；Query 与 Award 联合研究。  
-**状态说明：**信息权限、申报可靠性方案 C、基线式向上柔性产品 A、DSO 设计合同和 Query/Award 联合研究方向为 CONFIRMED；具体 Baseline 生成责任、可靠性估计器、风险约束、结算、价值函数和协调算法仍为 PROVISIONAL/OPEN；不代表代码已实现。Stage 2.3 细化见[Baseline-based Declaration & Reliability Model](TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。
+**状态说明：**方案 C、基线式向上柔性、DSO 设计合同、Query/Award 联合研究及“不披露初始私有状态”已 CONFIRMED；可靠性估计器、风险约束、结算、价值函数和协调算法仍为 OPEN；本文件不代表代码已实现。Stage 2.3 细化见[Baseline-based Declaration & Reliability Model](TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。
 
 ## 1. 研究边界
 
@@ -28,7 +28,11 @@
 | 当期实际交付与实际网络测量 | 执行后可见（按计量权限） | 自身交付可见 | 可见 |
 | 未来实际扰动、未来真实申报、未来私有状态 | 不可提前读取 | 不假定完美预见 | 仅离线评估可使用 |
 
-EV 聚合商掌握内部逐车状态是当前仿真建模假设，并非声称所有实际聚合商均具有该权限。DSO 可能从公开数据间接推断状态，但不得直接读取私有真值；本研究不声称形式化隐私保证。
+EV 聚合商掌握逐车状态是本研究的仿真假设，不代表所有实际聚合商均具备该权限。本研究不声称形式化隐私保证。
+
+**初始状态披露（CONFIRMED）：**DSO 不获取初始设备级或聚合私有状态摘要，包括 BESS SOC、CL 剩余预算和 EV 电量/离站任务。DSO 仍接收每小时聚合 Baseline P/Q 与柔性申报；申报是能力接口，不是状态披露或履约保证。
+
+**估计边界：**DSO 根据有效历史授标与计量样本估计交付可靠性，并利用当期 ACCEPT/REJECT 学习当前合同的接受边界。聚合计量不能用于恢复绝对 SOC、CL 剩余预算或 EV 逐车状态；未来真实申报和扰动不得提前读取。
 
 ## 3. 变量与信息集
 
