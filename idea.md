@@ -1,6 +1,6 @@
 # IDEA：动态规划（DP）、马尔可夫决策过程（MDP）及跨期价值建模
 
-**记录日期：2026-11-30**  
+**记录日期：2026-11-30；Bellman 专题补充：2026-12-02**  
 **状态：FUTURE IDEA — 暂不纳入当前论文主模型，不代表作者已选择或批准实现。**  
 **关联研究：**[24小时价值驱动合同发现与选择模型](research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。
 
