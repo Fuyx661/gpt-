@@ -45,6 +45,8 @@ $$
 
 这样，当前动作不再只按 $P_t$ 判断，而是按“当前支付 + 未来状态价值”判断。
 
+**概念边界：**上式是有限时域 DP 的 Bellman 递推模板，不代表当前已采用 DP/MDP。Bellman 递推是最优性关系；Markov 性质则是当前状态是否足以描述未来转移的条件，两者不是同一概念。当前 DSO 不能直接使用 Provider 私有真实状态，若要建立 DSO 的递推状态，必须先定义合法且充分的信息状态。详见 [Bellman 专题](idea/Bellman/01_Bellman最优性原理与24小时柔性采购的适用性.md)。
+
 ### 2.1 需要特别处理日末状态
 
 一天结束不代表 BESS、CL 和 EV 的物理状态没有价值。若只最小化：
@@ -176,4 +178,4 @@ DP/MDP 的主要困难是状态维度、报价/合同组合动作空间、私有
 
 **专题记录：**[idea/马尔可夫/README.md](idea/马尔可夫/README.md)。
 
-该目录整理 Markov 状态转移、MDP/DP、HMM、POMDP 在当前24小时柔性采购问题中的适用性、综合接受边界学习、信息结构和决策时序。它是本文件的专题补充，不代表当前论文已经选择完整 MDP、HMM 或 POMDP 作为主算法。当前研究定义仍以 `research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md` 为准。
+该目录整理 Markov 状态转移、MDP、HMM、POMDP 在当前24小时柔性采购问题中的适用性。Bellman/DP 的概念与跨期递推另见 [Bellman 专题](idea/Bellman/README.md)。这些均为方法储备，不代表当前论文已选用。当前研究定义仍以 `research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md` 为准。
