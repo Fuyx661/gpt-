@@ -1,6 +1,6 @@
 # 马尔可夫、HMM 与 POMDP 在24小时柔性采购中的适用性
 
-**记录日期：2026-11-30**  
+**记录日期：2026-11-30；信息边界与 Bellman 区分补充：2026-12-02**  
 **状态：IDEA / METHOD REVIEW；不是当前已选算法，也不表示相关模型已实现或验证。**  
 **当前主规范：**[TSG 24小时有限时域价值驱动合同发现与选择模型](../../research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。  
 **相关子模型：**[Provider 私有成本与状态相关接受门槛](../../research/TSG_Dynamic_Participation_Cost_Model.md)。
