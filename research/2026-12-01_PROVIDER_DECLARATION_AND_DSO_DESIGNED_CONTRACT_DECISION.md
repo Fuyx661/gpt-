@@ -1,6 +1,6 @@
 # 2026-12-01 交互机制确认：Provider 申报 + DSO 设计合同 + 联合询价与授标
 
-**状态：研究交互架构已由作者确认；价值函数、具体算法和可靠性估计器仍 OPEN。**  
+**状态：研究交互架构及“不披露初始私有状态”已确认；价值函数、具体算法和可靠性估计器仍 OPEN。**  
 **适用主规范：**[24小时有限时域价值驱动合同模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。  
 **相关专题：**[信息结构与决策时序](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)、[Stage 2.3 基线式申报与可靠性模型](TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。
 
@@ -65,6 +65,7 @@ Provider 不需要向 DSO 披露真实成本、接受门槛或设备级内部状
 **CONFIRMED**
 - 24小时有限时域，1小时粒度。
 - Provider 每小时申报聚合可用柔性，并提供基线式服务产品所需的聚合 Baseline 信息。
+- DSO 不获取初始设备级或聚合私有状态摘要；申报仅作为当前聚合能力接口。
 - DSO 结合申报和历史实际交付评价可靠性。
 - DSO 设计合同数量和激励报价；Provider 只返回 ACCEPT/REJECT。
 - ACCEPT 形成可授标候选，不强制授标。
