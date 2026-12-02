@@ -1,6 +1,6 @@
 # Stage 2.3：Baseline-based Flexibility Declaration & Reliability Modeling
 
-**日期：2026-12-01｜版本：v1.1（模型设计，未实现）**  
+**日期：2026-12-02｜版本：v1.2（模型设计，未实现）**  
 **用户已确认：**采用方案 A——基线式柔性服务产品；沿用方案 C——Provider 每小时申报聚合可用柔性，DSO 根据历史实际履约评价可靠性；DSO 主动设计合同并获得 ACCEPT/REJECT；Query 与 Award 联合研究。  
 **关联规范：**[24小时有限时域模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)、[Information Structure & Decision Timeline](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)、[Provider 私有成本模型](TSG_Dynamic_Participation_Cost_Model.md)。  
 **重要边界：**本文件细化服务产品、基线、申报、计量和可靠性接口，不修改 MATLAB 代码；可靠性估计器、执行扰动分布、结算和日级风险约束仍为 OPEN。
@@ -42,7 +42,7 @@ DSO 在当小时询价前获得：
 4. 截至当时可用的历史申报、授标、计量和履约记录；
 5. 负荷/DG预测、FNA需求和网络模型。
 
-DSO 不直接获得 BESS SOC、CL 生产/剩余预算、EV 逐车 SOC/到离站任务、内部调度、真实可履约能力或私有成本。Provider 根据内部模型生成 Baseline 与申报；对 DSO 仅暴露聚合接口值。
+DSO 不获得初始或实时 BESS SOC、CL 生产/剩余预算、EV 逐车 SOC/到离站任务、内部调度、真实可履约能力、私有成本，也不接收由这些私有状态汇总的初始状态摘要。Provider 根据内部模型生成每小时 Baseline 与柔性申报；DSO 仅获得聚合接口值。申报不是状态披露或履约保证。聚合计量不能恢复绝对 SOC、CL 剩余预算或 EV 逐车任务。
 
 ## 2. 统一功率符号和交付定义
 
@@ -309,7 +309,7 @@ Essayeh et al. (2025) 使用历史成功/部分/失败事件评价履约表现�
 | $P^{act},Q^{act}$ | PCC 计量 | 执行后可见 | 实际 AC、交付验证 |
 | 私有 $s,\vartheta,C$ | Provider | 不可见 | 本地可行性与接受判断 |
 
-一次 REJECT 仍可能是物理原因或经济原因，不能因为有 Baseline/申报就将其解释成单纯价格拒绝。历史履约可靠性也不能替代价格学习。
+一次 REJECT 仍可能来自物理或经济原因，不能解释为单纯价格拒绝。历史履约可靠性不能替代价格学习。DSO 只更新合法观测历史，不把累计交付量当作绝对剩余状态，也不将仿真器私有真值输入在线决策。
 
 ### 7.2 每小时时序细化
 
