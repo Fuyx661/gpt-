@@ -133,7 +133,7 @@ C_t(s_t,a_t)+
 
 其中当前动作 (a_t) 的价值不仅取决于当前支付，还取决于它对下一时段状态和未来成本的影响。
 
-**概念边界：**该递推是 Bellman 方程。它不是 Markov 性质，也不是 Markov Chain。Markov 性质用于判断状态是否充分；Bellman 方程用于表达动态优化的递归最优性。MDP 通常同时采用 Markov 状态转移和 Bellman 求解，但二者不能互相替代。
+**概念边界：**该递推是完整状态可观测 MDP 的典型 Bellman 方程。它不是 Markov 性质，也不是 Markov Chain。Markov 性质用于判断状态是否充分；Bellman 方程用于表达动态优化的递归最优性。当前 DSO 不可直接观察 Provider 私有真实状态，因此不能直接将真实 SOC、CL 预算或 EV 逐车状态作为 DSO 的 (s_t)；若未来应用，必须先定义合法且充分的 DSO 信息状态。
 
 在本研究中，动作至少可能包括：
 
