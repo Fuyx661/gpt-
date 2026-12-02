@@ -1,6 +1,6 @@
 # TSG 24小时有限时域柔性采购：价值驱动合同发现与选择的数学模型和实验方案（v0.3）
 
-**记录日期：2026-11-30；交互机制更新：2026-12-01**  
+**记录日期：2026-11-30；交互机制更新：2026-12-01；信息边界更新：2026-12-02**  
 **状态：24小时/1小时研究时域、全天累计激励支付目标、Provider 申报 + DSO 设计合同 + ACCEPT/REJECT，以及 Query/Award 联合研究方向已确认；具体价值函数、协调算法、可靠性估计器和日级证书仍为 OPEN。**  
 **作者确认：B — 24小时有限时域；1小时粒度。**  
 **当前不修改 Flexibility MATLAB 代码。**
@@ -13,7 +13,7 @@
 - **时间粒度：**1 小时，\(t=1,\ldots,24\)，\(\Delta t=1\) h。
 - **采购方式：**每小时重新询价、重新选择当期合同并执行；每 Provider 每小时最多授标一份合同。
 - **资源：**BESS、CL、EV Aggregator，物理状态跨小时连续演化。
-- **信息边界（方案 C，2026-11-30 作者确认）：**DSO 每小时获得 Provider 申报的聚合可用柔性，并利用历史实际交付评价可靠性；不直接知道真实物理能力、内部状态、真实成本和接受门槛。申报不等于真实能力或无条件履约保证。详细权限及决策时序见[Information Structure & Decision Timeline](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)；申报生成、可靠性估计、风险约束和部分交付结算仍 OPEN。
+- **信息边界（方案 C，2026-12-02 补充确认）：**DSO 不获取初始设备级或聚合私有状态摘要；每小时接收聚合 Baseline P/Q 与柔性申报，并利用历史有效履约记录估计交付可靠性。DSO 不直接知道 SOC、CL 剩余预算、EV 逐车状态、真实成本或接受门槛；申报不等于真实能力或履约保证。详细规则见[Information Structure & Decision Timeline](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)。可靠性估计、风险约束和结算仍 OPEN。
 - **合同形成与交互机制（2026-12-01 作者确认）：**采用“Provider 每小时申报聚合可用柔性 + DSO 设计合同数量和激励报价 + Provider 返回 ACCEPT/REJECT”。这是以 DSO 主动设计合同为主体、吸收 Provider 可用能力申报信息的混合方式；Provider 不主动提交完整价格报价表。申报与历史履约可靠性采用已确认方案 C，申报不是绝对履约保证，也不是仅供参考。详细决定见[交互机制确认记录](2026-12-01_PROVIDER_DECLARATION_AND_DSO_DESIGNED_CONTRACT_DECISION.md)。
 - **反馈：**在线询价使用 ACCEPT/REJECT；技术错误、超时和数值未决不能伪装成 REJECT。有效 ACCEPT 锁定当期报价并形成可授标候选，但不强制 DSO 授标。
 - **服务产品（2026-12-01 作者确认方案 A）：**采用基线式、单方向向上有功柔性。Provider 提交当小时聚合 PCC Baseline P/Q 和相对 Baseline 的最大1小时柔性申报；实际交付按冻结 Baseline 与执行后计量功率的偏差计算。Baseline 生成责任、可靠性估计和欠交付结算仍 OPEN，详见[Stage 2.3](TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。
