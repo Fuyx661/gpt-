@@ -1,7 +1,7 @@
 # Q8：24小时价值驱动合同选择、询价调度与日级支付
 
-**记录日期：2026-11-30**  
-**状态：Provider 申报 + DSO 设计合同 + ACCEPT/REJECT 的交互架构已确认；Query 与 Award 联合研究方向已确认；价值函数、协调算法和日级证书仍 OPEN。**  
+**记录日期：2026-11-30；日级统一支付界补充：2026-12-03**  
+**状态：Provider 申报 + DSO 设计合同 + ACCEPT/REJECT 的交互架构已确认；Query 与 Award 联合研究方向已确认；统一日级上下界的双重功能已确认，具体数学模型、有效性证明和算法仍 OPEN。**  
 **适用规范：**[24小时价值驱动合同发现与选择模型](../research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。
 
 ## 1. 当前已确认的研究背景、目标与合同交互方式
@@ -82,6 +82,39 @@
 
 日级 Oracle、下界、上界及其可计算性仍 OPEN；当前代码没有实现日级全局最优证书。
 
+### Q8.4：统一日级支付上下界的双重功能（2026-12-03 研究目标确认）
+
+日级支付下界与上界必须**同时具备两项功能**：
+
+1. **最优性评价与停止依据：**在界针对同一个优化问题、相同目标及相同信息/风险口径，且有效性得到证明时，通过日级 GAP 衡量完整24小时采购方案与相应最优值的距离，并为停止询价/搜索提供依据。
+2. **在线决策指导：**同一组界共同指导 Query 与 Award。Query 通过 ACCEPT/REJECT 改变 DSO 的信息；Award 通过授标、执行和资源状态演化改变支付及未来可行域。两者均通过同一个剩余时域采购成本模型评价。
+
+统一研究目标表述：
+
+> 构造一组有效的日级支付上下界，使其既能评价完整24小时采购方案的最优性差距，也能共同指导下一次询价（Query）和当前授标（Award），并在反馈与资源状态更新后持续更新。
+
+这里的“共同指导”不表示把 Query 与 Award 混成同一个决策变量或评分。询价不消耗物理资源、不产生授标支付；授标并执行才改变资源状态。
+
+统一的剩余成本界候选形式为：
+
+\[
+L_t(\mathcal I_t,\mathcal S_t)
+\le V_t^*(\mathcal I_t,\mathcal S_t)
+\le U_t(\mathcal I_t,\mathcal S_t).
+\]
+
+其中 (\mathcal I_t) 是 DSO 当前合法可见信息，(\mathcal S_t) 是与合法信息相容的隐藏状态集合（若能严格构造）；(V_t^*) 的具体含义（固定场景最优值、在线非预见策略最优值、期望值或风险约束值）仍需明确。不同问题口径的界不能直接组成 GAP。
+
+**候选构造方向（未确认算法）：**
+- 下界：建立跨24小时耦合的乐观采购主问题；保留资源状态转移和有效反馈约束，使用可证明覆盖真实状态的外包络；按严格放松规则处理 AC 网络约束和未知未来信息。
+- 上界：必须来自同一问题口径下完整24小时可行策略/轨迹。当前小时可行不等于全天可行；未来预测计划不能直接称为严格上界。
+- Query：分别评估 ACCEPT 与 REJECT 信息分支下日级界的变化；目前没有接受概率先验，不把历史履约率当成接受概率。
+- Award：比较当前支付与授标执行后剩余时域成本界；按实际执行量更新 BESS、CL、EV 状态，不按授标量直接替代执行量。
+
+**必须区分：**全信息日级 Oracle、在线信息条件下的最优策略、日级松弛下界、严格日级可行上界，以及仅用于启发式的预测驱动参考计划。它们不是同一个对象。
+
+详细研究框架、文献适用边界和待解决问题见：[统一日级支付上下界研究框架（2026-12-03）](../research/2026-12-03_UNIFIED_DAILY_PAYMENT_BOUNDS_QUERY_AWARD_FRAMEWORK.md)。
+
 ## 6. 日末边界（OPEN）
 
 - BESS 第25个状态及日末 SOC 的运行含义；
@@ -96,5 +129,12 @@
 - Essayeh et al. (2025), “Optimising flexibility procurement in local flexibility markets under stochastic availability of participants,” *Sustainable Energy, Grids and Networks*. DOI: [10.1016/j.segan.2025.102061](https://doi.org/10.1016/j.segan.2025.102061)。已知报价和随机可用性下的 Provider 组合选择。
 - Charalampopoulos et al. (2025), “A Competitive Posted-Price Mechanism for Online Budget-Feasible Auctions,” ACM EC. DOI: [10.1145/3736252.3742668](https://doi.org/10.1145/3736252.3742668)。私有成本和二元反馈下的在线 posted-price 采购。
 - Laur et al. (2020), “Optimal Procurement of Flexibility Services within Electricity Distribution Networks,” *European Journal of Operational Research*. DOI: [10.1016/j.ejor.2018.11.031](https://doi.org/10.1016/j.ejor.2018.11.031)。DSO 多阶段柔性采购。
+- Feng et al., “Solving Storage-Integrated Long-Term Unit Commitment With Guaranteed Bounds on Sub-Optimality,” *IEEE Transactions on Power Systems*. 长时域储能状态耦合、松弛下界与可行上界恢复。
 
 这些论文是对比入口，不代表已经证明研究空白。需要逐篇全文精读并比较模型和算法。
+
+## 8. 下一步研究任务
+
+先通过文献和数学推导解决统一日级界的最优值定义、隐藏状态外包络、反馈约束、下界强化、严格在线上界、AC 可行性反馈、Query/Award 规则和停止条件。详细清单见[统一日级支付上下界研究框架](../research/2026-12-03_UNIFIED_DAILY_PAYMENT_BOUNDS_QUERY_AWARD_FRAMEWORK.md)。
+
+本研究尚未进入 MATLAB 实现阶段。只有作者确认数学模型可行并明确授权后，才进入代码阶段。
