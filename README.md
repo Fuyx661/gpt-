@@ -9,6 +9,7 @@
 **当前核心研究问题：**在 Provider 每小时申报聚合可用柔性、DSO 利用历史履约评价可靠性（方案 C），但真实物理能力、履约成本和接受门槛不公开、询价仅返回 ACCEPT/REJECT 的条件下，如何发现、评估和选择有价值的候选合同。
 
 - **唯一现行研究定义：**[24小时价值驱动合同发现与选择：数学模型和实验方案](research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。24小时、1小时粒度、全天累计激励支付目标，以及“Provider 申报 + DSO 设计合同 + ACCEPT/REJECT + Query/Award 联合研究”已确认；具体价值函数、协调算法、日级前瞻和证书仍为 OPEN。
+- **2026-12-03 文献精读与策略价值上下界设计：**[日级策略价值上下界的文献精读与统一设计](research/2026-12-03_POLICY_VALUE_BOUNDS_LITERATURE_REVIEW.md)。基于 Laur、Shapiro、Brown、Feng、Lovejoy 等文献，明确以非预见策略的剩余成本价值为上下界对象；W&S/信息松弛提供下界候选，可执行非预见策略提供上界候选。严格日级上界仍需可行补救或风险约束。
 - **2026-12-03 统一日级支付界研究方向：**[统一日级支付上下界：同时服务最优性评价与 Query/Award 决策](research/2026-12-03_UNIFIED_DAILY_PAYMENT_BOUNDS_QUERY_AWARD_FRAMEWORK.md)。已明确上下界必须同时评价24小时方案的最优性差距，并共同指导询价与授标；具体最优值定义、界的有效性、严格在线上界和决策规则仍 OPEN。
 - **2026-12-01 交互机制决定：**[Provider 申报 + DSO 设计合同 + 联合询价与授标](research/2026-12-01_PROVIDER_DECLARATION_AND_DSO_DESIGNED_CONTRACT_DECISION.md)。明确申报的可靠性语义、合同由谁设计、ACCEPT 后是否自动授标，以及哪些算法事项仍待研究。
 - **Stage 2.3（方案 A + C）：**[Baseline-based Flexibility Declaration & Reliability Modeling](research/TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。已选择基线式向上柔性产品；名义预测基线、申报、计量和可靠性接口已细化，基线责任方、可靠性估计器、欠交付结算仍 OPEN。
