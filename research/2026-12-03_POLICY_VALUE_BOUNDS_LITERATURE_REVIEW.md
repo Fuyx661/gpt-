@@ -223,3 +223,63 @@ ACCEPT\iff \text{physically feasible}(q,s)
 7. **作者确认数学模型可行后，才进入 MATLAB 代码阶段。**
 
 **本记录不确认 Bellman/POMDP 为最终算法，不确认 Strong Branching 为最终 Query 算法，也不确认任何上界已能在线计算。确认的是：统一日级策略价值界是后续理论推导的对象；同一对界必须兼顾最优性评价与 Query/Award 决策。**
+
+
+## 8. 同一组界如何直接比较 Query 与 Award（统一动作价值接口）
+
+为避免再次形成两个互不关联的评分函数，建议在同一信息历史 (h) 下，对所有候选动作定义动作条件价值区间：
+
+\[
+\underline Q(h,a)\le Q^*(h,a)\le\overline Q(h,a).
+\]
+
+其中动作集合包含两类：
+
+### 8.1 Query 动作
+
+对候选合同 (c)，询价不产生授标支付、不改变物理状态，只产生反馈 (y\in\{ACCEPT,REJECT\}) 并更新可观察历史：
+
+\[
+Q^*(h,\operatorname{Query}(c))
+=
+\sum_y \Pr(y\mid h,c)\,V^*(h\oplus y).
+\]
+
+该式需要明确的条件反馈概率模型。若 DSO 没有可用的接受概率先验，就不能计算期望 Query Value；此时只能保留两个反馈分支的价值区间，并研究分支最坏情况或 Strong-Branching-inspired 的查询排序启发式。
+
+### 8.2 Award 动作
+
+对已 ACCEPT 合同组合 (A)，授标动作产生当期支付，并在执行后改变资源状态：
+
+\[
+Q^*(h,\operatorname{Award}(A))
+=
+P_t(A)+
+\mathbb E\left[V^*(h',s_{t+1})\mid h,A\right].
+\]
+
+其中状态必须依据实际执行量和执行扰动更新，而不是直接使用授标量替代实际交付量。
+
+### 8.3 同一组界如何作出选择
+
+对 Query 与 Award 分别构造动作价值区间。如果：
+
+\[
+\overline Q(h,\operatorname{Query}(c))
+<
+\underline Q(h,\operatorname{Award}(A)),
+\]
+
+则在两个区间有效且目标口径相同的条件下，Query 的最坏可能成本仍低于当前 Award 的最好可能成本，说明继续询价有理论依据。反之，若：
+
+\[
+\overline Q(h,\operatorname{Award}(A))
+<
+\underline Q(h,\operatorname{Query}(c)),
+\]
+
+则可以证明当前 Award 更优。若区间重叠，则现有信息/界不足以区分两者，需要继续询价、加强上下界或采用经作者确认的近似规则。
+
+这使 Query 和 Award 使用同一个剩余支付价值对象，而不是把二者变成两个不同的目标函数。该动作价值接口是研究定义，不意味着现在已经选择 Bellman 递推或 POMDP 求解器作为最终算法。
+
+**附加前提：**若询价本身没有费用、时间限制或其他资源消耗，且所有有限报价机会最终都会被穷举，则 Query 顺序只影响达到停止 GAP 所需的查询/计算效率，不改变穷举后的可用合同集合。因此需要将 Query 的主要算法价值表述为“更少询价/计算达到既定日级 GAP”，而不能在无查询成本模型时声称它必然降低完全穷举后的最优支付。
