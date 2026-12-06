@@ -10,6 +10,7 @@
 
 - **唯一现行研究定义：**[24小时价值驱动合同发现与选择：数学模型和实验方案](research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。24小时、1小时粒度、全天累计激励支付目标，以及“Provider 申报 + DSO 设计合同 + ACCEPT/REJECT + Query/Award 联合研究”已确认；具体价值函数、协调算法、日级前瞻和证书仍为 OPEN。
 - **2026-12-06 日级上下界四项缺口处理方案：**[日级上下界四项缺口的处理方案](research/2026-12-06_DAILY_BOUND_GAP_RESOLUTION.md)。确定 W&S + 非预见性拉格朗日松弛作为下界路线，完整非预见策略作为上界原则；无 ACCEPT 概率时采用分支界筛选；隐藏状态外包络采用 Set-Membership 候选方法。严格上界和外包络证明仍 OPEN。
+- **2026-12-06 统一研究路线综合评审与修订：**[24小时部分可观测动态采购——统一研究路线评审与修订稿](research/2026-12-06_UNIFIED_RESEARCH_ROUTE_REVIEW_AND_AMENDMENT.md)。整合 Markov、Set-Membership、Bellman、日级上下界及 OCP；修正标准 POMDP 与无概率集合估计的冲突，并明确期望目标/鲁棒目标仍需作者决定。
 - **2026-12-03 文献精读与策略价值上下界设计：**[日级策略价值上下界的文献精读与统一设计](research/2026-12-03_POLICY_VALUE_BOUNDS_LITERATURE_REVIEW.md)。基于 Laur、Shapiro、Brown、Feng、Lovejoy 等文献，明确以非预见策略的剩余成本价值为上下界对象；W&S/信息松弛提供下界候选，可执行非预见策略提供上界候选。严格日级上界仍需可行补救或风险约束。
 - **2026-12-03 统一日级支付界研究方向：**[统一日级支付上下界：同时服务最优性评价与 Query/Award 决策](research/2026-12-03_UNIFIED_DAILY_PAYMENT_BOUNDS_QUERY_AWARD_FRAMEWORK.md)。已明确上下界必须同时评价24小时方案的最优性差距，并共同指导询价与授标；具体最优值定义、界的有效性、严格在线上界和决策规则仍 OPEN。
 - **2026-12-01 交互机制决定：**[Provider 申报 + DSO 设计合同 + 联合询价与授标](research/2026-12-01_PROVIDER_DECLARATION_AND_DSO_DESIGNED_CONTRACT_DECISION.md)。明确申报的可靠性语义、合同由谁设计、ACCEPT 后是否自动授标，以及哪些算法事项仍待研究。
