@@ -29,7 +29,7 @@ A_{i,t}^{true,\omega}
 \]
 
 \[
-0\le z_{i,t}^{\omega}\le A_{i,t}^{true,\omega}
+0\le z_{i,t}^{\omega}\le A_{i,t}^{ver,\omega}
 \]
 
 三者不能混用。预订量不是实际可用量；实际可用量也不意味着必须全部激活。
