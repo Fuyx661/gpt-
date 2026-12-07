@@ -2,7 +2,7 @@
 
 **日期：2026-12-02｜版本：v1.3（2026-12-07 备用容量采购修订；模型设计，未实现）**  
 **用户已确认：**采用方案 A——基线式柔性服务产品；沿用方案 C——Provider 每小时申报聚合可用柔性，DSO 根据历史实际履约评价可靠性；DSO 主动设计合同并获得 ACCEPT/REJECT；Query 与 Award 联合研究。  
-**关联规范：**[24小时有限时域模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)、[Information Structure & Decision Timeline](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)、[Provider 私有成本模型](TSG_Dynamic_Participation_Cost_Model.md)。  
+**关联规范：**[24小时有限时域模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)、[Information Structure & Decision Timeline](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)、[Provider 私有成本模型](TSG_Dynamic_Participation_Cost_Model.md)、[2026-12-07 备用容量采购决定](2026-12-07_STOCHASTIC_AVAILABILITY_RESERVE_CAPACITY_PROCUREMENT_DECISION.md)。  
 **重要边界：**本文件细化服务产品、基线、申报、备用容量、可用性核验和可靠性接口，不修改 MATLAB 代码。2026-12-07 已确认：采用备用容量预订产品，允许按可靠性需要超额预订；对经核验的实际可用备用容量支付，即使未激活也支付；资源状态按实际激活量更新。未激活容量的核验方式、执行扰动分布、激活支付和风险参数仍 OPEN。当前主实验采用理想化网络假设，不建 AC 潮流、不使用节点电压/线路约束；Baseline Q 和实际 Q 可留档，但不参与当前采购决策。网络感知与 AC 验证延期至[实验完成后的扩展方向](../idea/实验完成后的扩展方向.md)。
 
 ## 1. Stage 2.3 目标与当前决定
