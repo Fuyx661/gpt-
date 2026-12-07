@@ -12,7 +12,7 @@
 - 当前核心研究问题：有限反馈下，如何发现、评估和选择有价值的候选合同。
 - 必须区分最终授标组合选择（Award/Selection）与下一次询价对象选择（Query/Scheduling）；是否联合成为主算法仍为 OPEN。
 - 不把24小时、异质资源建模或已知报价下的普通最低成本组合优化单独宣称为创新。
-- 现有 R3/v0.3 代码和结果只作为历史实现/实验基线，不代表新价值驱动算法已实现。
+- 当前价值驱动合同发现与选择算法尚未完成实现与验证。
 
 ## 2. 从当前文件树删除的文件
 
@@ -35,7 +35,6 @@
 - question/README.md：新增合同价值定义、Award/Query 决策和概率先验等 P0 问题。
 - idea.md：保留 DP/MDP/POMDP 未来想法，改为链接当前24小时研究定义。
 - research/P0_R_Resource_Timeseries_Preparation.md、research/R1_Dynamic_A_Model_Freeze.md、research/R2_Dynamic_A_Data_Design.md：明确标记为历史开发记录。
-- research/R3_Closure_Plan.md、research/R3_Model_Remediation_Amendment.md、research/R3_RESOURCE_REMEDIATION_REPORT.md、research/R3_RESOURCE_VALIDATION_REPORT.md、research/R3_V03_INTEGRATION_REPORT.md：明确标记为历史实现/实验记录，保留失败、网络越限和证据边界。
 
 ## 4. 保留的文件及原因
 
@@ -43,7 +42,7 @@
 - research/TSG_Dynamic_Participation_Cost_Model.md：Provider 私有成本与接受门槛仍直接影响合同价值判断。
 - question/README.md、question/Q8_QUERY_STOPPING_AND_INTERTEMPORAL_OBJECTIVE.md：记录当前尚未决定的合同价值、询价和日级优化问题。
 - idea.md：此前明确要求保留的未来数学方法，不作为当前算法。
-- P0/R1/R2/R3 历史记录：保留可复现的物理模型、数据和不利实验事实，不作为当前算法创新证据。
+- P0/R1/R2 历史记录：保留早期资源模型和数据设计背景，不作为当前算法创新证据。
 
 ## 5. 尚未替作者决定的事项
 
