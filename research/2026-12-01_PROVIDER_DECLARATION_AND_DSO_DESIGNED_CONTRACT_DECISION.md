@@ -1,5 +1,8 @@
 # 2026-12-01 交互机制确认：Provider 申报 + DSO 设计合同 + 联合询价与授标
 
+> **2026-12-07 后续决定：**交互架构仍有效，但合同产品已更新为备用容量预订：Provider 申报聚合可用柔性，DSO 设计备用容量 \(q\) 与备用报价 \(\lambda^{res}\)，Provider 返回 ACCEPT/REJECT；允许超额预订，基础支付按经核验可用容量 \(A^{ver}\) 计算，未激活但核验可用仍支付。实际激活量 \(z\) 与预订量分离。详细数学规范见[2026-12-07 备用容量采购决定](2026-12-07_STOCHASTIC_AVAILABILITY_RESERVE_CAPACITY_PROCUREMENT_DECISION.md)。本文原先有关按合同授标量/实际交付量结算的 OPEN 项以新决定为准；未激活容量核验、激活补偿和新接受阈值仍 OPEN。
+
+
 **状态：研究交互架构及“不披露初始私有状态”已确认；价值函数、具体算法和可靠性估计器仍 OPEN。**  
 **适用主规范：**[24小时有限时域价值驱动合同模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。  
 **相关专题：**[信息结构与决策时序](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)、[Stage 2.3 基线式申报与可靠性模型](TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。
