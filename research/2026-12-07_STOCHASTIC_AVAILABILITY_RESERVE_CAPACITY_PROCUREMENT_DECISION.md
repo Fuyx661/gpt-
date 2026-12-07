@@ -79,10 +79,10 @@ P_t^{res,\omega}
 \qquad u_t^\omega\ge0.
 \]
 
-实际激活不得超过真实可用容量：
+DSO 实际激活不得超过激活前已核验、对 DSO 可见的可用容量：
 
 \[
-0\le z_{i,t}^{\omega}\le A_{i,t}^{true,\omega}.
+0\le z_{i,t}^{\omega}\le A_{i,t}^{ver,\omega}.
 \]
 
 逐小时可靠性约束采用：
