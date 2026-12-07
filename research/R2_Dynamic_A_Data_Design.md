@@ -3,15 +3,11 @@
 > **历史开发记录，不是当前研究规范。** 当前研究定义以[24小时价值驱动合同发现与选择模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)为准。本文仅用于追溯早期资源模型、数据和实现选择；其中旧假设、旧阶段计划和旧参数不得直接当作当前已确认设定。
 
 
-> 2026-11-28 实现状态更新：[R3 修复与新模型实际结果](R3_RESOURCE_REMEDIATION_REPORT.md)及[模型修订说明](R3_Model_Remediation_Amendment.md)。Flexibility main `338797a` 已实现 v0.3 的公开上界固定合同域、隐藏真实能力、EV执行后重排及P/Q登记、共同反馈策略适配、无二次确认和无预设询价预算。Provider四状态端点保留；20×24 h新闭环完成，仍有177期实际电压违规，不表示完整Rolling M-Cert或市场校准通过。Minimax排序、跨合同推断和严格AC不可行证书仍未实现。
-
-> **已被[统一研究框架 v0.3](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)部分取代。** 下文保留旧实验实际配置及当时计划，非现行要求。真实认证容量公开、EV富余充电削减/禁止超基线补充充电、固定基线和Q、旧报价/确认/预算等不得用于新版正式实验。旧R3已实际运行MATLAB；下方“待运行”是当时状态。新版采用公开额定/基线上界、未知真实能力、EV时间转移和内生基线，三阶段路线不变。详见[R3验收](R3_Closure_Plan.md)。[原始Git版本](https://github.com/Fuyx661/gpt-/blob/a10bc6e4b819d5ce241ec8dac49a207f2c8acef8/research/R2_Dynamic_A_Data_Design.md)。
+> **已被当前24小时研究定义部分取代。** 下文保留早期数据生成配置及当时计划，非现行要求。公开信息、EV时间转移、内生基线等以当前研究定义为准。[原始Git版本](https://github.com/Fuyx661/gpt-/blob/a10bc6e4b819d5ce241ec8dac49a207f2c8acef8/research/R2_Dynamic_A_Data_Design.md)。
 
 ---
 
 ## 历史正文（仅对应旧开发模型）
-
-> 2026-11-28 R3 实际验证更新：六项指定 MATLAB 测试均已运行，网络输入测试修复后复测通过；dynamic_A + r2_seeded 的 20 种子×3资源场景×24 h 资源/成本/信息边界检查未发现违规。20 个系统闭环全部完成，但 480 期中191期无需采购、181期采购成功、108期流程失败，204 期实际 AC 电压越界。详见 [R3 综合验证](R3_RESOURCE_VALIDATION_REPORT.md)。这不代表完整 Rolling M-Cert 或无条件网络安全通过。
 
 2026-11-28。状态：合成场景生成器已提交；参数范围为开发协议，不是正式校准。沿用 R1 物理与经济模型，不新增研究阶段。
 
@@ -54,4 +50,4 @@
 - pa_export_r2_inputs：离线导出公开身份、私有参数、EV会话、节点预测/实际时序、登记基线、MAT快照和清单。
 - test_pa_r2_data：20种子、无采购和有限服务、可复现、静态成本对照；尚未执行 MATLAB。
 - 独立 Python 算术实现使用不同随机数生成器检查20种子×2策略×24期，共960场景时段、480个离站检查，SOC范围0.2–0.9，CL预算最小0，EV最小离站裕量约0 kWh。该检查不是MATLAB同种子逐值比对或AC验证。
-- R2 采用显式 resource_model=dynamic_A 与 resource_profile=r2_seeded；旧默认不变。后续 R3 须实际运行 MATLAB/MATPOWER、进行网络映射及完整滚动闭环测试，验证候选模型的可复现与算法无偏性。采购协议升级不在本次范围。
+- R2 采用显式 resource_model=dynamic_A 与 resource_profile=r2_seeded；旧默认不变。后续实现须实际运行 MATLAB/MATPOWER、进行网络映射及完整滚动闭环测试，验证候选模型的可复现与算法无偏性。采购协议升级不在本次范围。
