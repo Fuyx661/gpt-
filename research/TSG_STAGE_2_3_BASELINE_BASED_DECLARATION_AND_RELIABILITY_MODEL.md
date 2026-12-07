@@ -96,6 +96,8 @@ A_{i,t}^{true,\omega}
 d_{i,t}^{credit,\omega}
 =
 \min\{z_{i,t}^{req,\omega},d_{i,t}^{raw,\omega}\}.
+
+其中 (z^{req}) 是 DSO 发出的激活请求，(d^{credit}) 是计量认可的实际激活交付量。资源状态转移应使用实际激活交付量（理想计量下可记为 (z^{act}=d^{credit})），不能使用未必完全执行的请求量 (z^{req})。主模型中的 (z_{i,t}^{omega}) 指实际激活并交付的量。
 \]
 
 **必须分开三种用途：**
