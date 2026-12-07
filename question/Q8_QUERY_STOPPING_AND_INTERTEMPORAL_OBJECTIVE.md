@@ -62,7 +62,7 @@
   \[
   A_{i,t}^{true,\omega}=\min(q_{i,t}^{award},Q_{i,t}^{exec,\omega}).
   \]
-- 实际激活量 \(z_{i,t}^{\omega}\le A_{i,t}^{true,\omega}\)，服务缺口满足：
+- 实际激活量 \(z_{i,t}^{\omega}\le A_{i,t}^{ver,\omega}\)，服务缺口满足：
   \[
   \sum_i z_{i,t}^{\omega}+u_t^\omega=F_t^{req}.
   \]
