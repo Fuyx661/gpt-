@@ -9,6 +9,7 @@
 **当前核心研究问题：**在 Provider 每小时申报聚合可用柔性、DSO 利用历史履约评价可靠性（方案 C），但真实物理能力、履约成本和接受门槛不公开、询价仅返回 ACCEPT/REJECT 的条件下，如何发现、评估和选择有价值的候选合同。
 
 - **唯一现行研究定义：**[24小时价值驱动合同发现与选择：数学模型和实验方案](research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。24小时、1小时粒度、全天累计激励支付目标，以及“Provider 申报 + DSO 设计合同 + ACCEPT/REJECT + Query/Award 联合研究”已确认；具体价值函数、协调算法、日级前瞻和证书仍为 OPEN。
+- **主实验网络边界（2026-12-07）：**采用理想化网络假设，不考虑节点位置、AC 潮流、电压或线路约束；网络感知采购与最终 AC 验证延期至核心实验完成后，见[实验完成后的扩展方向](idea/实验完成后的扩展方向.md)。
 - **2026-12-07 Provider 级动态接受价格上下界（当前核心方向）：**[Provider 级动态有效接受价格上下界](research/2026-12-07_PROVIDER_LEVEL_DYNAMIC_ACCEPTANCE_PRICE_BOUNDS.md)。为每个 Provider 的每份合同、每个小时，根据隐藏状态/私有参数相容集合计算状态相关价格界；用 ACCEPT/REJECT 更新集合，指导询价；授标仍基于已接受合同的实际报价。集合覆盖性与资源级公式仍 OPEN。
 - **2026-12-06 日级总支付上下界（辅助/独立层）：**[日级上下界四项缺口的处理方案](research/2026-12-06_DAILY_BOUND_GAP_RESOLUTION.md)。W&S、非预见性松弛和完整可行策略仍可用于研究全局支付证书，但不是当前 Provider 级询价价格界的替代物；严格日级 UB 仍 OPEN。
 - **2026-12-06 统一研究路线综合评审与修订：**[24小时部分可观测动态采购——统一研究路线评审与修订稿](research/2026-12-06_UNIFIED_RESEARCH_ROUTE_REVIEW_AND_AMENDMENT.md)。整合 Markov、Set-Membership、Bellman、日级上下界及 OCP；修正标准 POMDP 与无概率集合估计的冲突，并明确期望目标/鲁棒目标仍需作者决定。
