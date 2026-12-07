@@ -164,33 +164,33 @@ $$
 
 ### 4.1 BESS
 
-当前模型：基线充电计划 $p_{i,t}^{ch,0}$，基线放电为零；合同柔性 $q_{i,t}^{B}$ 表示额外放电。若以净注入为正：
+当前模型：基线充电计划 $p_{i,t}^{ch,0}$，基线放电为零；实际激活量 $z_{i,t}^{B}$ 表示额外放电。备用合同预订量 $q_{i,t}^{B,award}$ 与实际激活量分开。若以净注入为正：
 $$
 P_{i,t}^{base,inj}=-p_{i,t}^{ch,0},
 \qquad
-P_{i,t}^{act,inj}=-p_{i,t}^{ch,0}+q_{i,t}^{B}.
+P_{i,t}^{act,inj}=-p_{i,t}^{ch,0}+z_{i,t}^{B}.
 $$
-因此在当前适用范围内 $d_{i,t}^{raw}=q_{i,t}^{B}$（忽略测量误差）。
+因此在当前适用范围内 $d_{i,t}^{raw}=z_{i,t}^{B}$（忽略测量误差）。
 
 SOC 按主模型更新：
 $$
 SOC_{i,t+1}=SOC_{i,t}
 +\frac{\eta_i^{ch}p_{i,t}^{ch,0}\Delta t}{E_i^{bat}}
--\frac{q_{i,t}^{B}\Delta t}{\eta_i^{dis}E_i^{bat}}.
+-\frac{z_{i,t}^{B}\Delta t}{\eta_i^{dis}E_i^{bat}}.
 $$
 
 **边界：**当前主模型把 BESS 向上柔性定义为额外放电；基线充电时暂不提供额外放电。减少基线充电本身也可能形成向上柔性，但当前变量/约束尚未纳入，不能悄悄计入申报能力；是否扩展为独立动作留作后续模型审查。
 
 ### 4.2 CL
 
-令 $b_{i,t}^{0}$ 为生产 Baseline，$q_{i,t}^{CL}$ 为削减量：
+令 $b_{i,t}^{0}$ 为生产 Baseline，$z_{i,t}^{CL}$ 为实际激活的削减量；预订备用容量 $q_{i,t}^{CL,award}$ 与实际削减量分开：
 $$
 P_{i,t}^{base,inj}=-b_{i,t}^{0},\qquad
-P_{i,t}^{act,inj}=-(b_{i,t}^{0}-q_{i,t}^{CL}).
+P_{i,t}^{act,inj}=-(b_{i,t}^{0}-z_{i,t}^{CL}).
 $$
 所以：
 $$
-d_{i,t}^{raw}=q_{i,t}^{CL}
+d_{i,t}^{raw}=z_{i,t}^{CL}
 $$
 （理想计量下）。
 
@@ -207,16 +207,16 @@ $$
 
 逐车 Baseline 充电功率 $p_{v,t}^{0}$，实际功率：
 $$
-p_{v,t}^{act}=p_{v,t}^{0}-q_{v,t}.
+p_{v,t}^{act}=p_{v,t}^{0}-z_{v,t}.
 $$
 聚合并网点基线/实际净注入（忽略其他聚合负荷）：
 $$
 P_{i,t}^{base,inj}=-\sum_v p_{v,t}^{0},\qquad
-P_{i,t}^{act,inj}=-\sum_v(p_{v,t}^{0}-q_{v,t}).
+P_{i,t}^{act,inj}=-\sum_v(p_{v,t}^{0}-z_{v,t}).
 $$
 因此：
 $$
-d_{i,t}^{raw}=\sum_v q_{v,t}.
+d_{i,t}^{raw}=\sum_v z_{v,t}.
 $$
 
 每辆车仍须满足额定功率、容量、连接窗口和离站目标。当前小时削减的充电能量必须通过 Provider 内部重新安排剩余充电计划；下一小时 Baseline 要反映这部分 shift/rebound effect。DSO 只看到聚合 Baseline P/Q，不获得逐车轨迹。当前不建模 V2G。
