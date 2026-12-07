@@ -96,7 +96,7 @@ A_{ij,t}^{ver,\omega}\Delta t
 - \(Q_{i,t}^{exec,\omega}\)：执行场景 \(\omega\) 下 Provider 的实际可用执行能力，kW。
 - \(A_{ij,t}^{true,\omega}\)：合同对应的真实可用备用容量，kW。
 - \(A_{ij,t}^{ver,\omega}\)：按合同测量与核验规则认可、可结算的备用容量，kW。
-- \(z_{i,t}^{\omega}\)：DSO 在场景 \(\omega\) 下实际激活的向上柔性功率，kW。
+- \(z_{i,t}^{\omega}\)：场景 \(\omega\) 下实际激活并交付的向上柔性功率，kW；若实现中另设 DSO 激活指令，应记为 (z_{i,t}^{req,omega})，资源状态和服务平衡使用实际交付量 (z_{i,t}^{omega})。
 - \(u_t^\omega\)：当期实际服务缺口，kW。
 
 授标合同总预订容量：
