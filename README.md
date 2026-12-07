@@ -22,14 +22,10 @@
 - **最接近的合同组合研究：**Essayeh et al. (2025), [Optimising flexibility procurement in local flexibility markets under stochastic availability of participants](https://doi.org/10.1016/j.segan.2025.102061)。必须进行逐项对比，不得把已知报价下的最低成本组合选择本身作为创新。
 - **未来方法想法：**[idea.md](idea.md) 保留有限时域 DP、MDP/POMDP 等备选工具；[马尔可夫专题讨论](idea/马尔可夫/README.md) 记录 Markov、HMM、POMDP 与24小时柔性采购的适用性；这些不是当前已选算法。
 
-## 历史实现与实验记录
+## 早期资源建模与数据准备
 
-以下文件保留早期资源建模、数据准备和 R3/v0.3 MATLAB 验证证据。它们是历史实现/实验记录，不是当前价值驱动合同选择算法的实现证明：
+以下文档记录较早阶段的资源模型和数据设计，不构成当前价值驱动合同选择算法的实现或验证证据：
 
-- [R3 综合验证与问题修复](research/R3_Closure_Plan.md)
-- [R3 v0.3 集成报告](research/R3_V03_INTEGRATION_REPORT.md)
-- [R3 资源修复报告](research/R3_RESOURCE_REMEDIATION_REPORT.md)
-- [R3 资源验证报告](research/R3_RESOURCE_VALIDATION_REPORT.md)
 - [资源时序准备历史记录](research/P0_R_Resource_Timeseries_Preparation.md)
 - [R1 资源模型历史记录](research/R1_Dynamic_A_Model_Freeze.md)
 - [R2 数据设计历史记录](research/R2_Dynamic_A_Data_Design.md)
