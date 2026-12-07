@@ -1,7 +1,7 @@
 # Information Structure & Decision Timeline（信息结构与决策时序）
 
 **日期：2026-12-02｜版本：v1.3（备用容量采购修订，研究设计，尚未实现）**  
-**主规范：**[24小时有限时域数学模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。  
+**主规范：**[24小时有限时域数学模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。备用容量产品与结算决定见[2026-12-07 采购决定记录](2026-12-07_STOCHASTIC_AVAILABILITY_RESERVE_CAPACITY_PROCUREMENT_DECISION.md)。  
 **作者确认：**方案 C——Provider 每小时申报聚合可用柔性，DSO 结合历史履约记录评价可靠性；DSO 设计备用容量合同及报价，Provider 返回 ACCEPT/REJECT；Query 与 Award 联合研究。2026-12-07 新增确认：允许按可靠性需要超额预订；对经核验的实际可用备用容量支付，即使未激活也支付；实际激活量与预订量分开。  
 **状态说明：**方案 C、基线式向上柔性、DSO 设计合同、Query/Award 联合研究、不披露初始私有状态、备用容量产品及可用容量支付原则已 CONFIRMED；执行场景分布、未激活容量核验方法、风险参数、激活支付和接受阈值重推仍 OPEN；本文件不代表代码已实现。Stage 2.3 细化见[Baseline-based Declaration & Reliability Model](TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。
 
