@@ -29,7 +29,7 @@
 **已确认的交互架构：**Provider 每小时申报聚合可用柔性，DSO 结合申报和历史履约/可用性记录评价可靠性；DSO 主动设计候选合同的预订容量和备用容量报价；Provider 只返回 ACCEPT/REJECT；DSO 联合研究下一次询价对象选择与最终合同组合授标。
 
 合同价值至少需要考虑：
-- 预订容量价格及其 ACCEPT 可能性；
+- 预订容量价格及 ACCEPT/REJECT 反馈所揭示的状态相关接受价格界；
 - 申报能力与历史履约记录支持的实际可用容量分布/不确定集合；
 - 对当期需求和服务可靠性约束的贡献；
 - 与其他 Provider 组合后的互补或替代关系；
@@ -54,14 +54,14 @@
 
 ### 2.1 日级目标
 
-令 \(\pi=(\pi_1,\ldots,\pi_{24})\) 表示 DSO 的在线询价、报价和授标策略，\(\omega\) 表示 BESS/CL/EV 执行阶段的联合外生场景，\(\theta\) 表示 Provider 私有经济参数/初始私有状态。令 \(A_{ij,t}^{ver,\omega}\) 表示合同 \(ij,t\) 在场景 \(\omega\) 下经合同约定的测量与核验程序认可的备用可用容量。当前主目标为：
+令 \(\pi=(\pi_1,\ldots,\pi_{24})\) 表示 DSO 的在线询价、报价和授标策略，\(\omega\) 表示 BESS/CL/EV 执行阶段的联合外生场景，\(\theta\) 表示本次实验中固定但对 DSO 隐藏的 Provider 私有经济参数/初始私有状态。期望先对执行不确定性 \(\omega\) 计算，并以该隐藏 Provider 实例为条件；不假设 DSO 已知 \(\theta\) 的概率先验。跨不同合成 Provider 实例的结果作为实验重复/稳健性统计，不作为在线决策信息。令 \(A_{ij,t}^{ver,\omega}\) 表示合同 \(ij,t\) 在场景 \(\omega\) 下经合同约定的测量与核验程序认可的备用可用容量。当前主目标为：
 
 \[
 \boxed{
 \min_{\pi\in\Pi_{\mathrm{NA}}}
 J_{24}(\pi)
 =
-\mathbb E_{\omega,\theta}
+\mathbb E_{\omega\mid\theta}
 \left[
 \sum_{t=1}^{24}\sum_{i,j}
 \lambda_{ij,t}^{res,award}
