@@ -26,32 +26,32 @@
 - 真实实际交付量：(d^{true}=\min(q^{award},Q^{exec}))（对已授标合同）。
 - 第一版理想计量基准：(d^{ver}=d^{true})；Baseline reconciliation 和计量误差仍 OPEN。
 - **支付按认可实际交付量计算：**
-  [
+  \[
   P_t=\sum_{i,j}\lambda_{ij,t}^{award}d_{ij,t}^{ver}\Delta t.
-  ]
+  \]
 - 未交付部分不支付；不设置独立备用容量待命费；不按“未激活但可用容量”支付；不设置额外少交付罚款。
 - 资源状态按实际执行量更新，不按合同承诺量更新。
 - 允许总授标合同量超过当期需求，不设固定超额比例。按当前支付公式，全部认可实际交付量均结算；超额交付是否另设需求/结算上限仍 OPEN。
 - 保留系统级服务缺口评价：
-  [
+  \[
   u_t=[F_t^{req}-\sum_{i,j}d_{ij,t}^{ver}]_+.
-  ]
+  \]
   服务风险参数与场景概率依据仍 OPEN。
 
 ### 2.3 Provider 动态参与与有限反馈
 
 - 每个 Provider 根据当前私有参数计算当期参与阈值：
-  [
+  \[
   \theta_{i,t}^{part}=h_i(\psi_{i,t}).
-  ]
+  \]
 - 对候选合同，Provider 比较参与收益减参与成本是否严格大于当前参与阈值：
-  [
+  \[
   a_{ij,t}=1
   \iff
   q_{ij,t}\in\mathcal Q_{i,t}^{feas}
   \quad\text{且}\quad
   R_{ij,t}^{part}-C_{ij,t}^{part}>\theta_{i,t}^{part}.
-  ]
+  \]
 - 阈值由 Provider 本地计算，DSO 不直接观察；阈值函数、收益函数、成本函数及参数校准仍 OPEN。
 - Provider 只向 DSO 返回 ACCEPT/REJECT；不把历史交付率当作接受概率。
 - 保留 Provider—合同数量—小时维度的动态有效接受价格界研究。只有在物理可履约性已确认、接受规则关于报价单调且收益/成本模型与实际交付支付一致时，反馈才可形成严格经济价格界。
