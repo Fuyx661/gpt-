@@ -1,9 +1,9 @@
 # 2026-12-01 交互机制确认：Provider 申报 + DSO 设计合同 + 联合询价与授标
 
-> **2026-12-07 后续决定：**交互架构仍有效，但合同产品已更新为备用容量预订：Provider 申报聚合可用柔性，DSO 设计备用容量 \(q\) 与备用报价 \(\lambda^{res}\)，Provider 返回 ACCEPT/REJECT；允许超额预订，基础支付按经核验可用容量 \(A^{ver}\) 计算，未激活但核验可用仍支付。实际激活量 \(z\) 与预订量分离。详细数学规范见[2026-12-07 备用容量采购决定](2026-12-07_STOCHASTIC_AVAILABILITY_RESERVE_CAPACITY_PROCUREMENT_DECISION.md)。本文原先有关按合同授标量/实际交付量结算的 OPEN 项以新决定为准；未激活容量核验、激活补偿和新接受阈值仍 OPEN。
+> **2026-12-09 后续决定：**交互架构继续有效，但支付统一改为按认可的实际交付量结算；不再采用按核验可用备用容量支付、未激活但可用仍支付或独立待命费。Provider 每小时根据当前私有参数计算动态参与阈值，并判断合同参与收益减参与成本是否严格大于该阈值。具体见[2026-12-09 正式决定](2026-12-09_ACTUAL_DELIVERY_SETTLEMENT_AND_DYNAMIC_PARTICIPATION_THRESHOLD.md)。本文中早期关于柔性合同采购和核验可用容量支付的表述均已 SUPERSEDED；Query/Award 的具体算法仍 OPEN。
 
 
-**状态：研究交互架构及“不披露初始私有状态”已确认；价值函数、具体算法和可靠性估计器仍 OPEN。**  
+**状态：研究交互架构及“不披露初始私有状态”已确认；2026-12-09 支付规则和动态参与阈值已更新；价值函数、Query/Award 具体算法和可靠性估计器仍 OPEN。**  
 **适用主规范：**[24小时有限时域价值驱动合同模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。  
 **相关专题：**[信息结构与决策时序](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)、[Stage 2.3 基线式申报与可靠性模型](TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md)。
 
@@ -35,7 +35,7 @@ DSO 根据：
 
 ### 1.3 Provider 如何响应
 
-Provider 在本地依据真实物理状态、私有履约成本和最低净收益要求判断报价，向 DSO 仅返回有效 ACCEPT 或 REJECT。
+Provider 在本地依据真实物理状态、私有履约成本和当前参与阈值判断合同，向 DSO 仅返回有效 ACCEPT 或 REJECT。
 
 - ACCEPT：锁定该合同当期报价，成为可授标候选；不意味着 DSO 必须授标。
 - REJECT：说明当前合同报价未获接受；不能仅凭拒绝区分物理不可履约和经济门槛过高。
@@ -61,7 +61,7 @@ Provider 不需要向 DSO 披露真实成本、接受门槛或设备级内部状
 1. **Query/Scheduling：**在尚未获得完整反馈时，选择下一次询问哪个 Provider 的哪份 DSO 设计合同。
 2. **Award/Selection：**在已获得有效 ACCEPT 的候选合同中，选择最终授标组合。
 
-两层决策必须通过同一个24小时累计激励支付目标和资源状态演化协调，但不应混为一个含糊的合同排序分数。询价本身不消耗资源、不产生授标支付；只有最终授标并执行才改变 BESS SOC、CL 剩余预算和 EV 充电任务。
+两层决策必须通过同一个24小时累计实际交付支付目标和资源状态演化协调，但不应混为一个含糊的合同排序分数。询价本身不消耗资源、不产生授标支付；只有最终授标并执行才改变 BESS SOC、CL 剩余预算和 EV 充电任务。
 
 ## 3. 当前确认与仍待研究的边界
 
@@ -73,7 +73,7 @@ Provider 不需要向 DSO 披露真实成本、接受门槛或设备级内部状
 - DSO 设计合同数量和激励报价；Provider 只返回 ACCEPT/REJECT。
 - ACCEPT 形成可授标候选，不强制授标。
 - Query 与 Award 作为两个不同决策层联合研究。
-- 系统目标为满足全天服务需求和 Provider 物理约束，降低24小时累计激励支付；主实验采用理想化网络假设。
+- 系统目标为满足逐时服务需求和 Provider 物理约束，降低24小时累计实际交付支付；主实验采用理想化网络假设。
 
 **OPEN**
 - 申报偏差生成机制和可靠性估计器；
