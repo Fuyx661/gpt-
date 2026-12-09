@@ -13,7 +13,7 @@
 
 采用**基线式、单方向向上有功柔性合同**。每个1小时采购时段，Provider 接受 DSO 设计的合同数量 (q_{ij,t}) 和单位交付价格 (lambda_{ij,t})，并承担按合同数量履约的义务。
 
-执行阶段可能因 PCS 降额/故障、生产受限或 EV 车辆会话变化而少交付。令 (d_{ij,t}^{ver}) 为按冻结 Baseline 和执行后计量规则认可的实际交付量，则：
+执行阶段可能因 PCS 降额/故障、生产受限或 EV 车辆会话变化而少交付。令 \((d_{ij,t}^{ver})\) 为按冻结 Baseline 和执行后计量规则认可的实际交付量，则：
 
 [
 \boxed{
@@ -51,7 +51,7 @@ d_{ij,t}^{ver}\Delta t
 | 符号 | 含义 |
 |---|---|
 | (P_{i,t}^{base,inj}), (Q_{i,t}^{base,inj}) | Provider 聚合 PCC Baseline |
-| (\bar Q_{i,t}^{decl}) | Provider 申报的当小时最大向上柔性功率 |
+| \(\bar Q_{i,t}^{decl}\) | Provider 申报的当小时最大向上柔性功率 |
 | (q_{ij,t}) | DSO 设计的合同要求交付功率 |
 | (lambda_{ij,t}) | 单位实际交付价格 |
 | (Q_{i,t}^{exec,omega}) | 执行场景下真实最大可交付能力 |
@@ -178,7 +178,7 @@ SOC_{i,t+1}=SOC_{i,t}
 
 ### 4.2 CL
 
-令 (b_{i,t}^{0}) 为生产 Baseline，(d_{i,t}^{CL}) 为实际交付的负荷削减量：
+令 \((b_{i,t}^{0})\) 为生产 Baseline，(d_{i,t}^{CL}) 为实际交付的负荷削减量：
 
 [
 P_{i,t}^{base,inj}=-b_{i,t}^{0},
@@ -228,7 +228,7 @@ d_{i,t}^{raw}=\sum_v d_{v,t}.
 定义：
 - (Q_i^{reg})：公开登记服务功率上界；
 - (Q_{i,t}^{pre})：Provider 在询价时，根据当前私有状态与当时预测计算的私有可履约能力估计；
-- (\bar Q_{i,t}^{decl})：Provider 提交给 DSO 的申报上限；
+- \(\bar Q_{i,t}^{decl}\)：Provider 提交给 DSO 的申报上限；
 - (Q_{i,t,omega}^{exec})：执行时在实际外生场景 (omega) 下实现的最大可交付能力；
 - (q_{ij,t})：DSO 生成并询价的合同要求交付功率。
 
@@ -240,7 +240,7 @@ d_{i,t}^{raw}=\sum_v d_{v,t}.
 0<q_{ij,t}\le\bar Q_{i,t}^{decl}.
 ]
 
-不假设 (\bar Q_{i,t}^{decl}=Q_{i,t}^{pre})，也不将申报值当作严格物理可履约证明。
+不假设 \(\bar Q_{i,t}^{decl}=Q_{i,t}^{pre}\)，也不将申报值当作严格物理可履约证明。
 
 询价时能力与执行时能力分开：
 
@@ -256,7 +256,7 @@ d_{i,t}^{true,\omega}
 \min\{q_{i,t}^{award},Q_{i,t,omega}^{exec}\}.
 ]
 
-执行阶段的随机物理事件可能导致 (Q^{exec}) 低于 Provider 询价时的估计，因而出现少交付。第一版不增加 Provider 间共同随机因子。
+执行阶段的随机物理事件可能导致 \(Q^{exec}\) 低于 Provider 询价时的估计，因而出现少交付。第一版不增加 Provider 间共同随机因子。
 
 **不确定性建模要求：**
 - BESS：PCS 降额/故障；同时受 SOC、功率和效率约束。
@@ -270,9 +270,9 @@ d_{i,t}^{true,\omega}
 
 - Provider ID、资源类型、小时和场景 ID；
 - Baseline 数值、版本号、冻结时间戳；
-- 申报柔性 (\bar Q^{decl})；
+- 申报柔性 \(\bar Q^{decl}\)；
 - 合同数量 (q^{award}) 和锁定单位价格 (lambda^{award})；
-- 执行场景下真实能力 (Q^{exec})（仅仿真器/离线评估可见）；
+- 执行场景下真实能力 \(Q^{exec}\)（仅仿真器/离线评估可见）；
 - 真实交付 (d^{true}) 和认可交付 (d^{ver})；
 - 少交付量、Baseline error、计量质量；
 - 当小时系统需求、系统总交付和服务缺口；
@@ -356,7 +356,7 @@ Provider 在接受时如何根据私有信息评估未来交付收入仍 OPEN，
 ## 9. 当前一致性检查
 
 - 不得将合同数量 (q) 当成实际交付量 (d^{ver})；
-- 不得将申报量 (\bar Q^{decl}) 当成真实执行能力 (Q^{exec})；
+- 不得将申报量 \(\bar Q^{decl}\) 当成真实执行能力 \(Q^{exec}\)；
 - 不得把少交付量与系统服务缺口混为一谈；
 - 不得对未交付部分支付；
 - 不得恢复按核验可用备用容量支付或独立待命费；
@@ -386,7 +386,7 @@ Baseline 方法没有对所有资源和市场都通用的最优形式；本研�
 - Baseline 的具体预测输入、滚动窗口和 no-call counterfactual 构造；
 - Baseline reconciliation 和计量误差模型；
 - BESS/CL/EV 实际交付能力参数及其数据来源；
-- Provider 的 (psi_{i,t})、(h_i)、(R^{part})、(C^{part}) 具体形式；
+- Provider 的 \(\psi_{i,t}\)、\(h_i\)、(R^{part})、(C^{part}) 具体形式；
 - 交付可靠性估计器、冷启动和选择偏差处理；
 - 超额交付是否设置需求/结算上限；
 - 服务缺口的下一小时滚动修正规则；
