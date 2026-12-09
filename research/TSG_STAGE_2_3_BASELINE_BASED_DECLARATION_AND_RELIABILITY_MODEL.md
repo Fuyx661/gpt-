@@ -11,18 +11,18 @@
 
 ### 1.1 已确认的服务产品与结算原则
 
-采用**基线式、单方向向上有功柔性合同**。每个1小时采购时段，Provider 接受 DSO 设计的合同数量 (q_{ij,t}) 和单位交付价格 (lambda_{ij,t})，并承担按合同数量履约的义务。
+采用**基线式、单方向向上有功柔性合同**。每个1小时采购时段，Provider 接受 DSO 设计的合同数量 \(q_{ij,t}\) 和单位交付价格 \(\lambda_{ij,t}\)，并承担按合同数量履约的义务。
 
-执行阶段可能因 PCS 降额/故障、生产受限或 EV 车辆会话变化而少交付。令 \((d_{ij,t}^{ver})\) 为按冻结 Baseline 和执行后计量规则认可的实际交付量，则：
+执行阶段可能因 PCS 降额/故障、生产受限或 EV 车辆会话变化而少交付。令 \(d_{ij,t}^{ver}\) 为按冻结 Baseline 和执行后计量规则认可的实际交付量，则：
 
-[
+\[
 \boxed{
 P_t
 =
 \sum_{i,j}\lambda_{ij,t}^{award}
 d_{ij,t}^{ver}\Delta t
 }
-]
+\]
 
 当前规则：
 - 按认可的实际交付量支付；
@@ -33,7 +33,7 @@ d_{ij,t}^{ver}\Delta t
 - DSO 不在授标后任意把合同数量改小；
 - 资源状态按实际执行动作更新。
 
-此前按核验可用备用容量 (A^{ver}) 支付的规则已于2026-12-09废止，不得在本文件或主模型中继续使用。
+此前按核验可用备用容量 \(A^{ver}\) 支付的规则已于2026-12-09废止，不得在本文件或主模型中继续使用。
 
 ### 1.2 当前研究的信息边界
 
@@ -46,48 +46,48 @@ d_{ij,t}^{ver}\Delta t
 
 ## 2. 统一功率符号、合同与实际交付定义
 
-内部设备模型可以使用各自正值负荷/充电/放电变量；DSO 接口统一采用净注入为正。
+内部设备模型可以使用各资源原有正值负荷/充电/放电变量；DSO 接口统一采用净注入为正。
 
 | 符号 | 含义 |
 |---|---|
-| (P_{i,t}^{base,inj}), (Q_{i,t}^{base,inj}) | Provider 聚合 PCC Baseline |
+| \(P_{i,t}^{base,inj}\), \(Q_{i,t}^{base,inj}\) | Provider 聚合 PCC Baseline |
 | \(\bar Q_{i,t}^{decl}\) | Provider 申报的当小时最大向上柔性功率 |
-| (q_{ij,t}) | DSO 设计的合同要求交付功率 |
-| (lambda_{ij,t}) | 单位实际交付价格 |
-| (Q_{i,t}^{exec,omega}) | 执行场景下真实最大可交付能力 |
-| (d_{ij,t}^{true,omega}) | 合同真实实际交付量 |
-| (d_{ij,t}^{ver,omega}) | Baseline/计量规则认可的实际交付量 |
-| (u_t^omega) | 系统级实际服务缺口 |
+| \(q_{ij,t}\) | DSO 设计的合同要求交付功率 |
+| \(\lambda_{ij,t}\) | 单位实际交付价格 |
+| \(Q_{i,t}^{exec,\omega}\) | 执行场景下真实最大可交付能力 |
+| \(d_{ij,t}^{true,\omega}\) | 合同真实实际交付量 |
+| \(d_{ij,t}^{ver,\omega}\) | Baseline/计量规则认可的实际交付量 |
+| \(u_t^\omega\) | 系统级实际服务缺口 |
 
 合同候选暂按申报范围生成：
 
-[
+\[
 0<q_{ij,t}\le\min(Q_i^{reg},\bar Q_{i,t}^{decl}).
-]
+\]
 
 执行阶段真实交付：
 
-[
+\[
 d_{ij,t}^{true,\omega}
 =
 x_{ij,t}\min\{q_{ij,t},Q_{i,t}^{exec,\omega}\}.
-]
+\]
 
 第一版理想化聚合计量基准：
 
-[
+\[
 d_{ij,t}^{ver,\omega}=d_{ij,t}^{true,\omega}.
-]
+\]
 
-更完整模型应通过冻结 Baseline 和执行后 PCC 计量计算 (d^{ver})，并处理 Baseline reconciliation、测量误差和计量质量。
+更完整模型应通过事前冻结 Baseline 和执行后 PCC 计量计算 \(d^{ver}\)，并处理 Baseline reconciliation、测量误差和计量质量。
 
 系统实际交付总量与服务缺口：
 
-[
+\[
 D_t^{ver,\omega}=\sum_{i,j}d_{ij,t}^{ver,\omega},
 \qquad
 u_t^{service,\omega}=[F_t^{req}-D_t^{ver,\omega}]_+.
-]
+\]
 
 Provider 少交付量和系统服务缺口是不同指标，必须分别记录。
 
@@ -104,24 +104,24 @@ Provider 少交付量和系统服务缺口是不同指标，必须分别记录�
 
 ### 3.2 Baseline 生成接口
 
-Provider 在本地资源管理模型中生成 Baseline，并向 DSO 提交**聚合并网点** (P/Q)，不暴露设备级计划或状态。当前采购只使用有功基线；无功基线作为辅助记录，为未来网络扩展保留。
+Provider 在本地资源管理模型中生成 Baseline，并向 DSO 提交**聚合并网点** \(P/Q\)，不暴露设备级计划或状态。当前采购只使用有功基线；无功基线作为辅助记录，为未来网络扩展保留。
 
 统一表达（各项采用相同净注入符号）：
 
-[
+\[
 P_{i,t}^{base}
 =
 \widehat P_{i,t}^{no\ flex}
 +S_{i,t}^{past}
 +P_{i,t}^{internal}.
-]
+\]
 
 其中：
-- (widehat P_{i,t}^{no\ flex})：没有本地柔性调用时的原始功率预测；
-- (S_{i,t}^{past})：此前柔性执行造成的能量转移、恢复或反弹影响；
-- (P_{i,t}^{internal})：Provider 在本地市场调用前已安排的内部运行计划。
+- \(\widehat P_{i,t}^{no\ flex}\)：没有本地柔性调用时的原始功率预测；
+- \(S_{i,t}^{past}\)：此前柔性执行造成的能量转移、恢复或反弹影响；
+- \(P_{i,t}^{internal}\)：Provider 在本地市场调用前已安排的内部运行计划。
 
-(Q_{i,t}^{base}) 由相应设备模型、已登记功率因数或允许的无功模型得到；当前主实验采购算法不使用 Q。
+\(Q_{i,t}^{base}\) 由相应设备模型、已登记功率因数或允许的无功模型得到；当前主实验采购算法不使用 Q。
 
 **生成时点与冻结：**
 1. Provider 在当小时询价/报价前，使用当时可用的私有状态和预测生成当前小时 Baseline。
@@ -142,119 +142,119 @@ P_{i,t}^{base}
 
 离线仿真评价可定义：
 
-[
+\[
 e_{i,t}^{base}
 =
 P_{i,t}^{base,decl}-P_{i,t}^{base,true},
-]
+\]
 
-其中 (P^{base,true}) 是模拟器隐藏的 no-call counterfactual，仅用于评价 Baseline 质量，不供 DSO 在线使用。
+其中 \(P^{base,true}\) 是模拟器隐藏的 no-call counterfactual，仅用于评价 Baseline 质量，不供 DSO 在线使用。
 
 ## 4. 三类资源如何映射到统一 Baseline 产品
 
 ### 4.1 BESS
 
-当前模型：基线充电计划 (p_{i,t}^{ch,0})，基线放电为零；实际交付量 (d_{i,t}^{B}) 表示额外放电。若以净注入为正：
+当前模型：基线充电计划 \(p_{i,t}^{ch,0}\)，基线放电为零；实际交付量 \(d_{i,t}^{B}\) 表示额外放电。若以净注入为正：
 
-[
+\[
 P_{i,t}^{base,inj}=-p_{i,t}^{ch,0},
 \qquad
 P_{i,t}^{act,inj}=-p_{i,t}^{ch,0}+d_{i,t}^{B}.
-]
+\]
 
-因此理想计量下 (d_{i,t}^{raw}=d_{i,t}^{B})。
+因此理想计量下 \(d_{i,t}^{raw}=d_{i,t}^{B}\)。
 
 SOC 按实际放电量更新：
 
-[
+\[
 SOC_{i,t+1}=SOC_{i,t}
 +
 \frac{\eta_i^{ch}p_{i,t}^{ch,0}\Delta t}{E_i^{bat}}
 -
 \frac{d_{i,t}^{B}\Delta t}{\eta_i^{dis}E_i^{bat}}.
-]
+\]
 
 当前主模型把 BESS 向上柔性定义为额外放电；基线充电时暂不提供额外放电。减少基线充电本身也可能形成向上柔性，但当前变量/约束尚未纳入，不能悄悄计入申报能力。
 
 ### 4.2 CL
 
-令 \((b_{i,t}^{0})\) 为生产 Baseline，(d_{i,t}^{CL}) 为实际交付的负荷削减量：
+令 \(b_{i,t}^{0}\) 为生产 Baseline，\(d_{i,t}^{CL}\) 为实际交付的负荷削减量：
 
-[
+\[
 P_{i,t}^{base,inj}=-b_{i,t}^{0},
 \qquad
 P_{i,t}^{act,inj}=-(b_{i,t}^{0}-d_{i,t}^{CL}).
-]
+\]
 
-因此理想计量下 (d_{i,t}^{raw}=d_{i,t}^{CL})。
+因此理想计量下 \(d_{i,t}^{raw}=d_{i,t}^{CL}\)。
 
 申报物理上界由当前模型计算：
 
-[
+\[
 Q_{i,t}^{CL,true}\le
 \min\left\{
 P_i^{service,max},\alpha_i b_{i,t}^{0},B_{i,t}/\Delta t
 \right\}.
-]
+\]
 
 当前24小时开发假设为削减预算只消耗不恢复，暂不含生产反弹；若引入反弹/工序转移，必须同时修改未来 Baseline 和状态转移。
 
 ### 4.3 EV Aggregator
 
-逐车 Baseline 充电功率 (p_{v,t}^{0})，实际功率：
+逐车 Baseline 充电功率 \(p_{v,t}^{0}\)，实际功率：
 
-[
+\[
 p_{v,t}^{act}=p_{v,t}^{0}-d_{v,t}.
-]
+\]
 
 聚合并网点基线/实际净注入（忽略其他聚合负荷）：
 
-[
+\[
 P_{i,t}^{base,inj}=-\sum_v p_{v,t}^{0},
 \qquad
 P_{i,t}^{act,inj}=-\sum_v(p_{v,t}^{0}-d_{v,t}).
-]
+\]
 
 因此理想计量下：
 
-[
+\[
 d_{i,t}^{raw}=\sum_v d_{v,t}.
-]
+\]
 
 每辆车仍须满足额定功率、容量、连接窗口和离站目标。当前小时削减的充电能量必须通过 Provider 内部重新安排剩余充电计划；下一小时 Baseline 要反映这部分 shift/rebound effect。DSO 只看到聚合 Baseline P/Q，不获得逐车轨迹。当前不建模 V2G。
 
 ## 5. Provider 申报与随机实际交付能力
 
 定义：
-- (Q_i^{reg})：公开登记服务功率上界；
-- (Q_{i,t}^{pre})：Provider 在询价时，根据当前私有状态与当时预测计算的私有可履约能力估计；
+- \(Q_i^{reg}\)：公开登记服务功率上界；
+- \(Q_{i,t}^{pre}\)：Provider 在询价时，根据当前私有状态与当时预测计算的私有可履约能力估计；
 - \(\bar Q_{i,t}^{decl}\)：Provider 提交给 DSO 的申报上限；
-- (Q_{i,t,omega}^{exec})：执行时在实际外生场景 (omega) 下实现的最大可交付能力；
-- (q_{ij,t})：DSO 生成并询价的合同要求交付功率。
+- \(Q_{i,t,\omega}^{exec}\)：执行时在实际外生场景 \(\omega\) 下实现的最大可交付能力；
+- \(q_{ij,t}\)：DSO 生成并询价的合同要求交付功率。
 
 申报是 Provider 根据当前私有状态、资源计划和当时预测形成的当小时最大1小时向上柔性估计，不是 DSO 测得的真值，也不是无条件足额保证：
 
-[
+\[
 0\le\bar Q_{i,t}^{decl}\le Q_i^{reg},
 \qquad
 0<q_{ij,t}\le\bar Q_{i,t}^{decl}.
-]
+\]
 
 不假设 \(\bar Q_{i,t}^{decl}=Q_{i,t}^{pre}\)，也不将申报值当作严格物理可履约证明。
 
 询价时能力与执行时能力分开：
 
-[
-Q_{i,t,omega}^{exec}
+\[
+Q_{i,t,\omega}^{exec}
 =
 g_i(s_{i,t},\xi_{i,t}^{\omega}),
-]
+\]
 
-[
+\[
 d_{i,t}^{true,\omega}
 =
-\min\{q_{i,t}^{award},Q_{i,t,omega}^{exec}\}.
-]
+\min\{q_{i,t}^{award},Q_{i,t,\omega}^{exec}\}.
+\]
 
 执行阶段的随机物理事件可能导致 \(Q^{exec}\) 低于 Provider 询价时的估计，因而出现少交付。第一版不增加 Provider 间共同随机因子。
 
@@ -271,9 +271,9 @@ d_{i,t}^{true,\omega}
 - Provider ID、资源类型、小时和场景 ID；
 - Baseline 数值、版本号、冻结时间戳；
 - 申报柔性 \(\bar Q^{decl}\)；
-- 合同数量 (q^{award}) 和锁定单位价格 (lambda^{award})；
+- 合同数量 \(q^{award}\) 和锁定单位价格 \(\lambda^{award}\)；
 - 执行场景下真实能力 \(Q^{exec}\)（仅仿真器/离线评估可见）；
-- 真实交付 (d^{true}) 和认可交付 (d^{ver})；
+- 真实交付 \(d^{true}\) 和认可交付 \(d^{ver}\)；
 - 少交付量、Baseline error、计量质量；
 - 当小时系统需求、系统总交付和服务缺口；
 - 执行后的 BESS SOC、CL预算、EV逐车任务（Provider/仿真器内部）。
@@ -282,28 +282,28 @@ d_{i,t}^{true,\omega}
 
 合同交付比例：
 
-[
+\[
 r_{i,t}^{del}
 =
 \frac{d_{i,t}^{ver}}{q_{i,t}^{award}},
 \quad q_{i,t}^{award}>0.
-]
+\]
 
 少交付量：
 
-[
+\[
 u_{i,t}^{under}
 =
 [q_{i,t}^{award}-d_{i,t}^{ver}]_+.
-]
+\]
 
 系统服务缺口：
 
-[
+\[
 u_t^{service}
 =
 [F_t^{req}-\sum_i d_{i,t}^{ver}]_+.
-]
+\]
 
 前两项评价某个 Provider 是否完成其合同；第三项评价系统是否满足需求。Provider 少交付不必然导致系统缺口，其他 Provider 可能补足；系统缺口也不能直接归因于某一个 Provider。
 
@@ -317,27 +317,27 @@ u_t^{service}
 
 Provider 当前参与阈值：
 
-[
+\[
 \theta_{i,t}^{part}=h_i(\psi_{i,t}).
-]
+\]
 
 对具体合同，Provider 计算：
 
-[
+\[
 R_{ij,t}^{part}-C_{ij,t}^{part}
 >
 \theta_{i,t}^{part},
-]
+\]
 
 并同时满足当前物理可履约条件，才返回 ACCEPT。参与阈值由 Provider 根据当前私有参数本地计算；DSO 不直接观察阈值、收益或成本。
 
 实际结算收入为：
 
-[
+\[
 R_{ij,t}^{settle,\omega}
 =
 \lambda_{ij,t}^{award}d_{ij,t}^{ver,\omega}\Delta t.
-]
+\]
 
 Provider 在接受时如何根据私有信息评估未来交付收入仍 OPEN，必须与实际交付结算一致。DSO 只能通过 ACCEPT/REJECT 学习合同级信息；拒绝原因可能是物理不可履约或经济净收益不足。
 
@@ -349,13 +349,13 @@ Provider 在接受时如何根据私有信息评估未来交付收入仍 OPEN，
 4. Provider 根据当前参数计算参与阈值，返回 ACCEPT/REJECT；
 5. DSO 依据已接受合同选择授标组合（具体 Award 算法 OPEN）；
 6. 授标后揭示随机执行事件，Provider 按合同履约；
-7. 根据冻结 Baseline 和执行后计量获得 (d^{ver})；
-8. 按 (d^{ver}) 结算，并记录服务缺口；
+7. 根据冻结 Baseline 和执行后计量获得 \(d^{ver}\)；
+8. 按 \(d^{ver}\) 结算，并记录服务缺口；
 9. Provider 按实际执行动作更新物理状态，进入下一小时。
 
 ## 9. 当前一致性检查
 
-- 不得将合同数量 (q) 当成实际交付量 (d^{ver})；
+- 不得将合同数量 \(q\) 当成实际交付量 \(d^{ver}\)；
 - 不得将申报量 \(\bar Q^{decl}\) 当成真实执行能力 \(Q^{exec}\)；
 - 不得把少交付量与系统服务缺口混为一谈；
 - 不得对未交付部分支付；
@@ -369,7 +369,7 @@ Provider 在接受时如何根据私有信息评估未来交付收入仍 OPEN，
 ## 10. Stage 2.3 实验与验收清单
 
 1. **Baseline 冻结：**验证 Baseline 在询价前生成，报价/授标后不能追溯修改。
-2. **计量一致性：**理想场景下验证 (d^{ver}=d^{true})，并单独报告 Baseline error。
+2. **计量一致性：**理想场景下验证 \(d^{ver}=d^{true}\)，并单独报告 Baseline error。
 3. **少交付：**测试合同足额交付、部分交付和零交付；支付只随认可实际交付量变化。
 4. **系统缺口：**验证 Provider 少交付与系统缺口分别计算。
 5. **状态更新：**BESS、CL、EV 状态按实际执行动作更新。
@@ -386,7 +386,7 @@ Baseline 方法没有对所有资源和市场都通用的最优形式；本研�
 - Baseline 的具体预测输入、滚动窗口和 no-call counterfactual 构造；
 - Baseline reconciliation 和计量误差模型；
 - BESS/CL/EV 实际交付能力参数及其数据来源；
-- Provider 的 \(\psi_{i,t}\)、\(h_i\)、(R^{part})、(C^{part}) 具体形式；
+- Provider 的 \(\psi_{i,t}\)、\(h_i\)、\(R^{part}\)、\(C^{part}\) 具体形式；
 - 交付可靠性估计器、冷启动和选择偏差处理；
 - 超额交付是否设置需求/结算上限；
 - 服务缺口的下一小时滚动修正规则；
