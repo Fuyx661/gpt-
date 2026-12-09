@@ -61,27 +61,27 @@
 
 - 合同数量 (q_{ij,t}) 表示 Provider 应按合同交付的柔性功率。
 - 执行场景下 Provider 的实际交付能力为 (Q_{i,t}^{exec,\omega})，已授标合同的真实交付量为：
-  [
+  \[
   d_{ij,t}^{true,\omega}
   =
   x_{ij,t}\min(q_{ij,t},Q_{i,t}^{exec,\omega}).
-  ]
+  \]
 - 第一版理想计量可令 (d^{ver}=d^{true})；Baseline reconciliation 和计量误差仍 OPEN。
 - 按认可实际交付量支付：
-  [
+  \[
   P_t^\omega
   =
   \sum_{i,j}\lambda_{ij,t}^{award}
   d_{ij,t}^{ver,\omega}\Delta t.
-  ]
+  \]
 - 未交付部分不支付；不设置独立备用容量待命费；不设置额外少交付罚款。
 - DSO 授标10 kW合同，就要求 Provider 按10 kW履约；不能在执行阶段由 DSO 任意把合同数量改为8 kW。若 Provider 自身原因只交付8 kW，则按8 kW结算。
 - Provider 少交付量和系统服务缺口分开记录：
-  [
+  \[
   u_{i,t}^{under}=[q_{i,t}^{award}-d_{i,t}^{ver}]_+,
   \qquad
   u_t^{service}=[F_t^{req}-\sum_i d_{i,t}^{ver}]_+.
-  ]
+  \]
 - 允许总授标合同量超过当期需求，不规定固定超额比例。按当前支付公式，所有已授标合同的认可实际交付量均进入结算；是否另设超额交付需求/结算上限仍 OPEN。
 - 资源状态按实际执行动作更新，不按合同承诺量更新。
 
@@ -89,13 +89,13 @@
 
 每个 Provider 根据当前私有参数计算当期参与阈值：
 
-[
+\[
 \theta_{i,t}^{part}=h_i(\psi_{i,t}).
-]
+\]
 
 对候选合同，Provider 比较参与收益减参与成本是否严格大于当前参与阈值：
 
-[
+\[
 a_{ij,t}=1
 \iff
 q_{ij,t}\in\mathcal Q_{i,t}^{feas}
@@ -103,7 +103,7 @@ q_{ij,t}\in\mathcal Q_{i,t}^{feas}
 R_{ij,t}^{part}-C_{ij,t}^{part}
 >
 \theta_{i,t}^{part}.
-]
+\]
 
 参与阈值由 Provider 本地计算，DSO 不直接观察。具体阈值函数、收益函数、成本函数及 Provider 在随机执行下如何评估未来交付收入仍 OPEN；不能擅自假设接受概率或直接令参与收益恒等于 (lambda q\Delta t)。
 
