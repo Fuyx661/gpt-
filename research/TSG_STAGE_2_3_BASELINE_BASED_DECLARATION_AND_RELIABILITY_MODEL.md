@@ -51,7 +51,7 @@ d_{ij,t}^{ver}\Delta t
 | 符号 | 含义 |
 |---|---|
 | (P_{i,t}^{base,inj}), (Q_{i,t}^{base,inj}) | Provider 聚合 PCC Baseline |
-| (ar Q_{i,t}^{decl}) | Provider 申报的当小时最大向上柔性功率 |
+| (\bar Q_{i,t}^{decl}) | Provider 申报的当小时最大向上柔性功率 |
 | (q_{ij,t}) | DSO 设计的合同要求交付功率 |
 | (lambda_{ij,t}) | 单位实际交付价格 |
 | (Q_{i,t}^{exec,omega}) | 执行场景下真实最大可交付能力 |
@@ -228,7 +228,7 @@ d_{i,t}^{raw}=\sum_v d_{v,t}.
 定义：
 - (Q_i^{reg})：公开登记服务功率上界；
 - (Q_{i,t}^{pre})：Provider 在询价时，根据当前私有状态与当时预测计算的私有可履约能力估计；
-- (ar Q_{i,t}^{decl})：Provider 提交给 DSO 的申报上限；
+- (\bar Q_{i,t}^{decl})：Provider 提交给 DSO 的申报上限；
 - (Q_{i,t,omega}^{exec})：执行时在实际外生场景 (omega) 下实现的最大可交付能力；
 - (q_{ij,t})：DSO 生成并询价的合同要求交付功率。
 
@@ -240,7 +240,7 @@ d_{i,t}^{raw}=\sum_v d_{v,t}.
 0<q_{ij,t}\le\bar Q_{i,t}^{decl}.
 ]
 
-不假设 (ar Q_{i,t}^{decl}=Q_{i,t}^{pre})，也不将申报值当作严格物理可履约证明。
+不假设 (\bar Q_{i,t}^{decl}=Q_{i,t}^{pre})，也不将申报值当作严格物理可履约证明。
 
 询价时能力与执行时能力分开：
 
@@ -270,7 +270,7 @@ d_{i,t}^{true,\omega}
 
 - Provider ID、资源类型、小时和场景 ID；
 - Baseline 数值、版本号、冻结时间戳；
-- 申报柔性 (ar Q^{decl})；
+- 申报柔性 (\bar Q^{decl})；
 - 合同数量 (q^{award}) 和锁定单位价格 (lambda^{award})；
 - 执行场景下真实能力 (Q^{exec})（仅仿真器/离线评估可见）；
 - 真实交付 (d^{true}) 和认可交付 (d^{ver})；
@@ -356,7 +356,7 @@ Provider 在接受时如何根据私有信息评估未来交付收入仍 OPEN，
 ## 9. 当前一致性检查
 
 - 不得将合同数量 (q) 当成实际交付量 (d^{ver})；
-- 不得将申报量 (ar Q^{decl}) 当成真实执行能力 (Q^{exec})；
+- 不得将申报量 (\bar Q^{decl}) 当成真实执行能力 (Q^{exec})；
 - 不得把少交付量与系统服务缺口混为一谈；
 - 不得对未交付部分支付；
 - 不得恢复按核验可用备用容量支付或独立待命费；
