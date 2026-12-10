@@ -13,6 +13,7 @@
 - **超额采购：**保留此前允许总授标量超过当期需求的方向。按当前实际交付结算规则，已授标合同的全部认可实际交付量进入支付；超额交付是否设置需求/结算上限仍 OPEN。
 - **Provider 参与与价格界：**[Provider 级动态接受价格上下界](research/2026-12-07_PROVIDER_LEVEL_DYNAMIC_ACCEPTANCE_PRICE_BOUNDS.md)。每个 Provider、合同数量和小时的有效接受边界需与动态参与阈值及实际交付支付模型一致；DSO 只能从 ACCEPT/REJECT 反馈学习，不能直接读取阈值。
 - **随机场景：**[24小时随机执行场景设置](research/场景设置.md)。BESS PCS 正常/降额/故障三状态 Markov；CL 生产正常/受限两状态 Markov；EV 使用完整车辆会话块重采样。场景参数和权重仍需数据校准。
+- **三类资源参数处理：**[参数提取与数据处理规范](research/参数.md)。分别规定 M5BAT、工业负荷/需求响应数据和 ACN-Data 的清洗、状态识别、参数估计及验证流程；目前数据处理与数值校准仍 OPEN。
 - **信息结构与决策时序：**[Information Structure & Decision Timeline](research/TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)。Provider 申报、DSO 设计合同、二元反馈、授标、执行、实际交付核验和状态更新严格分开。
 - **单小时采购流程：**[询价采购](research/询价采购.md)。Query、Award、Execution、Settlement 是不同阶段；Query/Award 算法与停止规则仍待作者继续讨论。
 - **Provider 私有成本模型：**[动态参与成本与阈值](research/TSG_Dynamic_Participation_Cost_Model.md)。参与阈值按 Provider 当前参数动态计算；具体收益、成本和阈值函数及校准仍 OPEN。
