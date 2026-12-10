@@ -1,8 +1,8 @@
 # Stage 2.3：Baseline-based Flexibility Declaration & Actual Delivery Reliability
 
-**日期：2026-12-09｜版本：v1.4（实际交付结算与动态参与阈值修订）**  
-**关联规范：**[24小时有限时域主模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)、[Information Structure & Decision Timeline](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)、[Provider 动态参与成本模型](TSG_Dynamic_Participation_Cost_Model.md)、[2026-12-09 正式决定](2026-12-09_ACTUAL_DELIVERY_SETTLEMENT_AND_DYNAMIC_PARTICIPATION_THRESHOLD.md)。  
-**状态：**基线式申报、按实际交付量结算、Provider 当前参数驱动的动态参与阈值已确认；Baseline reconciliation、计量误差、交付可靠性估计器和相关参数仍 OPEN。  
+**日期：2026-12-10｜版本：v1.5（申报物理资格与风险受限Award修订）**  
+**关联规范：**[24小时有限时域主模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)、[Information Structure & Decision Timeline](TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md)、[动态参与阈值](动态阈值.md)、[2026-12-10统一24小时模型与采购流程](2026-12-10_UNIFIED_24H_MODEL_AND_PROCUREMENT_WORKFLOW.md)。  
+**状态：**Baseline式聚合申报、按实际交付量结算、申报作为本小时询价物理资格承诺、动态参与阈值已确认；Baseline reconciliation、计量误差、交付可靠性估计器和相关参数仍OPEN。  
 **边界：**本文件只定义 Baseline、申报、实际交付计量和可靠性数据接口，不定义 Query/Award 算法，不修改 MATLAB 代码。
 
 ## 1. Stage 2.3 目标与当前决定
@@ -37,7 +37,7 @@ d_{ij,t}^{ver}\Delta t
 
 ### 1.2 当前研究的信息边界
 
-- Provider 在本地生成 Baseline 和柔性申报；DSO 只接收聚合 PCC P/Q 与聚合向上柔性申报。
+- Provider在本地生成Baseline和柔性申报；DSO只接收聚合PCC P/Q与聚合向上柔性申报。申报对本小时询价物理资格具有约束力。
 - DSO 不直接获取设备级 SOC、CL 剩余预算、EV 逐车电量/离站任务、真实执行能力、私有成本或动态参与阈值。
 - DSO 设计合同数量和单位交付价格；Provider 只返回 ACCEPT/REJECT。
 - Provider 每小时根据当前私有参数计算参与阈值，并判断合同参与收益减参与成本是否严格大于该阈值。
@@ -232,7 +232,7 @@ d_{i,t}^{raw}=\sum_v d_{v,t}.
 - \(Q_{i,t,\omega}^{exec}\)：执行时在实际外生场景 \(\omega\) 下实现的最大可交付能力；
 - \(q_{ij,t}\)：DSO 生成并询价的合同要求交付功率。
 
-申报是 Provider 根据当前私有状态、资源计划和当时预测形成的当小时最大1小时向上柔性估计，不是 DSO 测得的真值，也不是无条件足额保证：
+申报是Provider根据当前私有状态、资源计划和当时预测形成的本小时物理资格承诺，不是DSO测得的设备真值，也不是执行阶段足额交付保证：
 
 \[
 0\le\bar Q_{i,t}^{decl}\le Q_i^{reg},
@@ -315,21 +315,18 @@ u_t^{service}
 
 ## 7. 与动态参与阈值及有限反馈的衔接
 
-Provider 当前参与阈值：
+当前参与规则以[动态参与阈值](动态阈值.md)为准。对已通过申报资格筛选的合同，Provider内部计算预计交付量 \(\hat d\)、直接成本和外部机会损失：
 
 \[
-\theta_{i,t}^{part}=h_i(\psi_{i,t}).
-\]
-
-对具体合同，Provider 计算：
-
-\[
-R_{ij,t}^{part}-C_{ij,t}^{part}
+ACCEPT\iff
+\lambda_{ij,t}\hat d_{ij,t}\Delta t
 >
-\theta_{i,t}^{part},
+C_{ij,t}^{dir}(\hat d_{ij,t})+\Theta_{ij,t}^{out}.
 \]
 
-并同时满足当前物理可履约条件，才返回 ACCEPT。参与阈值由 Provider 根据当前私有参数本地计算；DSO 不直接观察阈值、收益或成本。
+严格大于，等于门槛时REJECT。三类资源直接成本统一按预计履约动作 \(\hat d\) 计算；EV成本差分采用 \(J_{EV}^{op,*}(\hat d)-J_{EV}^{op,*}(0)\)，其无合同参考计划仍待明确。
+
+由于申报已经确定本小时物理资格，合格合同的REJECT表示经济参与条件不满足；技术错误、超时或数值未决单独记录。DSO不观察预计交付量、成本或机会价值。
 
 实际结算收入为：
 
@@ -339,7 +336,7 @@ R_{ij,t}^{settle,\omega}
 \lambda_{ij,t}^{award}d_{ij,t}^{ver,\omega}\Delta t.
 \]
 
-Provider 在接受时如何根据私有信息评估未来交付收入仍 OPEN，必须与实际交付结算一致。DSO 只能通过 ACCEPT/REJECT 学习合同级信息；拒绝原因可能是物理不可履约或经济净收益不足。
+固定Provider、合同数量、小时和冻结状态，且预计交付量/成本不随报价变化时，REJECT报价给出 \(\tau^{eff}\geq\lambda_R\)，ACCEPT报价给出 \(\tau^{eff}<\lambda_A\)，价格区间端点为 \([\lambda_R,\lambda_A)\)。
 
 ## 8. 每小时时序
 
@@ -347,7 +344,7 @@ Provider 在接受时如何根据私有信息评估未来交付收入仍 OPEN，
 2. DSO 计算当小时柔性需求并读取历史实际交付记录；
 3. DSO 生成候选合同数量与单位交付价格；
 4. Provider 根据当前参数计算参与阈值，返回 ACCEPT/REJECT；
-5. DSO 依据已接受合同选择授标组合（具体 Award 算法 OPEN）；
+5. DSO依据已接受合同进行风险受限Award：在允许的规划场景缺额比例内，最小化有限场景平均实际交付支付；
 6. 授标后揭示随机执行事件，Provider 按合同履约；
 7. 根据冻结 Baseline 和执行后计量获得 \(d^{ver}\)；
 8. 按 \(d^{ver}\) 结算，并记录服务缺口；
@@ -395,3 +392,14 @@ Baseline 方法没有对所有资源和市场都通用的最优形式；本研�
 ## 13. Stage 2.3 完成标准
 
 当 Baseline 生成与冻结规则、实际交付计量接口、三类资源映射、实际交付历史数据库、动态参与阈值接口和信息权限均有可执行数学定义，并通过离线一致性检查后，Stage 2.3 才算完成。完成文档不等于代码已实现或实验已验证。
+
+
+## 9. 2026-12-10申报与采购流程修订
+
+本文件关于申报可靠性的旧表述应按以下规则解释：
+
+- \(\bar Q_{i,t}^{decl}\) 是本小时询价物理资格承诺上限；DSO只生成 \(q\leq\bar Q_{i,t}^{decl}\) 的合同。
+- 申报范围内合同在本小时Query阶段不得因已知物理不可履约而REJECT；经济参与条件决定ACCEPT/REJECT。
+- Award后执行场景仍可能使真实交付能力低于合同数量，实际交付少于合同量仍允许。
+- 申报不是实际交付保证，历史实际交付率仍用于描述/评估执行表现，不是ACCEPT概率。
+- Award采用有限场景缺额比例约束；风险容忍值待定。完整数学定义见[统一24小时模型与采购流程](2026-12-10_UNIFIED_24H_MODEL_AND_PROCUREMENT_WORKFLOW.md)。
