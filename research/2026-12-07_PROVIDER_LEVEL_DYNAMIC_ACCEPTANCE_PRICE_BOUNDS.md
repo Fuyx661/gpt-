@@ -1,47 +1,38 @@
 # Provider 级动态有效接受价格上下界
 
-**状态：**Provider 级、合同数量级、小时级的动态接受边界方向保留；参与阈值结构已于2026-12-09 确认，价格界的严格递推和有效性证明仍 OPEN。  
+**状态：**Provider—合同数量—小时级有效接受价格界保留。2026-12-10作者确认申报是本小时询价物理资格承诺；合格合同REJECT表示经济拒绝。价格界严格递推和组合界证明仍OPEN。  
 **当前支付口径：**按认可的实际交付量支付。不得使用已废止的备用容量/核验可用容量支付公式。  
 **主规范：**[24小时实际交付结算模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。  
-**参与规则：**[2026-12-09 正式决定](2026-12-09_ACTUAL_DELIVERY_SETTLEMENT_AND_DYNAMIC_PARTICIPATION_THRESHOLD.md)。
+**参与规则：**[动态参与阈值](动态阈值.md)。**最新统一流程：**[2026-12-10统一24小时模型与采购流程](2026-12-10_UNIFIED_24H_MODEL_AND_PROCUREMENT_WORKFLOW.md)。
 
 ## 1. 上下界要描述什么
 
-上下界不是一个 Provider 全天固定的最低报价，而是特定 Provider、特定合同数量、特定小时和当前状态下的**有效接受价格边界**。
+上下界不是一个Provider全天固定的最低报价，而是特定Provider、特定合同数量、特定小时和当前冻结状态下的有效接受价格边界。
 
-Provider (i) 在小时 (t) 根据当前私有参数计算参与阈值：
-
-\[
-\theta_{i,t}^{part}=h_i(\psi_{i,t}).
-\]
-
-对合同 (j)，Provider 内部计算：
-
-\[
-\Delta\Pi_{ij,t}^{part}(\lambda)
-=
-R_{ij,t}^{part}(\lambda)-C_{ij,t}^{part}.
-\]
-
-在物理可履约且收益关于报价单调的条件下，合同级有效接受价格阈值可定义为：
+根据[动态参与阈值](动态阈值.md)，在已通过本小时申报物理资格筛选且 \(\hat d_{ij,t}>0\) 时：
 
 \[
 \tau_{ij,t}^{eff}
 =
-\inf\left\{
-\lambda:
-\Delta\Pi_{ij,t}^{part}(\lambda)
->
-\theta_{i,t}^{part}
-\right\}.
+\frac{C_{ij,t}^{dir}(\hat d_{ij,t})+\Theta_{ij,t}^{out}}
+{\hat d_{ij,t}\Delta t}.
 \]
 
-其中：
-- \(\theta_{i,t}^{part}\) 是 Provider 当前净收益参与阈值；
-- \(\tau_{ij,t}^{eff}\) 是给定合同、收益/成本函数和当前参与阈值后诱导出的价格边界；
-- 两者不是同一个变量。
+严格参与规则为：
 
-严格“大于”关系来自作者2026-12-09确认。具体 \(h_i\)、\(R^{part}\)、\(C^{part}\) 函数仍 OPEN，不能在其未确定前给出虚假的封闭阈值公式。
+\[
+ACCEPT\iff\lambda_{ij,t}>\tau_{ij,t}^{eff},
+\qquad
+REJECT\iff\lambda_{ij,t}\leq\tau_{ij,t}^{eff}.
+\]
+
+本轮申报规则为：
+
+\[
+0<q_{ij,t}\leq\min\{Q_i^{reg},\bar Q_{i,t}^{decl}\}.
+\]
+
+该条件表示合同已通过本小时询价物理资格审查，不表示执行阶段保证足额交付。执行阶段仍允许随机少交付。
 
 ## 2. DSO 的信息相容集合
 
@@ -75,14 +66,32 @@ R_{ij,t}^{part}(\lambda)-C_{ij,t}^{part}.
 
 ## 3. ACCEPT / REJECT 如何更新
 
-Provider 返回 ACCEPT/REJECT，DSO 不直接看到参与阈值、收益、成本或私有状态。
+本轮申报已确定本小时物理资格，因此对符合申报范围的合同：
 
-- **ACCEPT：**保留与当前报价及接受条件相容的状态/参数组合。
-- **REJECT：**若合同物理可履约性已确认，且接受规则关于报价单调，才可排除在该报价下应当接受的相容参数组合；若物理可履约性未知，REJECT 可能来自物理不可履约或经济净收益不足，必须把两种可能都保留在联合集合中。
-- **技术未决/超时：**不作为 ACCEPT 或 REJECT 更新价格界。
-- **状态变化：**执行后 BESS SOC、CL 预算和 EV 任务变化；下一小时 Provider 重新计算当前参与阈值，DSO 也必须重新建立当前合同的有效边界，不能机械沿用旧区间。
+- **ACCEPT：**保留与当前报价及接受条件相容的参数集合，并锁定该合同当期报价。
+- **REJECT：**表示经济参与条件不满足，可在报价单调、同一状态快照且内部预计交付量/成本不随报价变化时更新价格下界。
+- **技术未决/超时：**不作为ACCEPT或REJECT，不更新价格界。
+- **状态变化：**执行后BESS SOC、CL预算和EV任务变化；下一小时重新申报并建立新的合同级价格界。
 
-历史实际交付率不是 ACCEPT 概率，也不能直接代替参与阈值。
+由严格大于规则：
+
+\[
+REJECT(\lambda_R)\Rightarrow\tau_{ij,t}^{eff}\geq\lambda_R,
+\]
+
+\[
+ACCEPT(\lambda_A)\Rightarrow\tau_{ij,t}^{eff}<\lambda_A.
+\]
+
+因此同一合同在 \(\lambda_R\) 收到REJECT、在更高的 \(\lambda_A\) 收到ACCEPT时：
+
+\[
+\boxed{\lambda_R\leq\tau_{ij,t}^{eff}<\lambda_A}.
+\]
+
+REJECT端点包含等号，ACCEPT端点不包含等号。不同合同数量、小时或状态不能共用同一严格区间。
+
+历史实际交付率不是ACCEPT概率，也不能直接代替参与阈值。DSO不观察Provider的 \(\hat d\)、成本或机会价值；申报只确认本小时合同询价资格，不披露内部预计交付量。
 
 ## 4. 与实际交付结算的一致性
 
