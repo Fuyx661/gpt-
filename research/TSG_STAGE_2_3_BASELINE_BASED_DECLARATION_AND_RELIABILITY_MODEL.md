@@ -343,7 +343,7 @@ R_{ij,t}^{settle,\omega}
 1. Provider 生成并冻结 Baseline P/Q 与聚合柔性申报；
 2. DSO 计算当小时柔性需求并读取历史实际交付记录；
 3. DSO 生成候选合同数量与单位交付价格；
-4. Provider 根据当前参数计算参与阈值，返回 ACCEPT/REJECT；
+4. Provider对申报合格合同按预计交付量、直接成本和外部机会损失判断经济参与条件，返回ACCEPT/REJECT；
 5. DSO依据已接受合同进行风险受限Award：在允许的规划场景缺额比例内，最小化有限场景平均实际交付支付；
 6. 授标后揭示随机执行事件，Provider 按合同履约；
 7. 根据冻结 Baseline 和执行后计量获得 \(d^{ver}\)；
