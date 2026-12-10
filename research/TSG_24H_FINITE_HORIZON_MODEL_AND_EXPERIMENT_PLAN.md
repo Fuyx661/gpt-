@@ -22,7 +22,7 @@
 - **算法边界（2026-12-10 更新）：**采用上下界引导Query、风险受限Award和逐小时序贯采购。服务风险结构已选为有限场景缺额比例约束；风险容忍值、新目标下组合支付LB/UB证明和报价更新公式仍OPEN。当前不使用Bellman/DP或POMDP。详见[统一24小时模型与采购流程](2026-12-10_UNIFIED_24H_MODEL_AND_PROCUREMENT_WORKFLOW.md)。
 - **代码边界：**本次只更新研究文档，不修改 MATLAB。
 
-最新支付与参与规则以[2026-12-09 正式决定](2026-12-09_ACTUAL_DELIVERY_SETTLEMENT_AND_DYNAMIC_PARTICIPATION_THRESHOLD.md)为准。随机执行场景见[场景设置](场景设置.md)。
+支付规则以[2026-12-09正式决定](2026-12-09_ACTUAL_DELIVERY_SETTLEMENT_AND_DYNAMIC_PARTICIPATION_THRESHOLD.md)为准；当前参与公式以[动态参与阈值](动态阈值.md)为准。随机执行场景见[场景设置](场景设置.md)。
 
 ## 1.1 当前核心研究问题：有限反馈下的24小时合同发现与选择
 
@@ -504,9 +504,9 @@ V_{i,t+1}(s_{i,t+1}^{(0)})
 =
 \inf\left\{
 \lambda:
-R_{ij,t}^{part}(\lambda)-C_{ij,t}^{eff}
+\lambda\hat d_{ij,t}\Delta t
 >
-\theta_{i,t}^{part}
+C_{ij,t}^{eff}+\Theta_{ij,t}^{out}
 \right\}.
 \]
 
