@@ -4,16 +4,16 @@
 
 请直接审查并修改代码仓库：
 
-- 代码仓库：\`Fuyx661/Flexibility\`
-- 研究规范仓库：\`Fuyx661/gpt-\`
-- 当前唯一流程主依据：\`research/2026-12-10_UNIFIED_24H_MODEL_AND_PROCUREMENT_WORKFLOW.md\`
-- 24小时数学主模型：\`research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md\`
-- 单小时采购流程：\`research/询价采购.md\`
-- Query/Award机制：\`research/2026-12-10_BOUND_GUIDED_QUERY_AWARD_MECHANISM.md\`
-- Provider参与模型：\`research/动态阈值.md\`
-- Provider价格界：\`research/2026-12-07_PROVIDER_LEVEL_DYNAMIC_ACCEPTANCE_PRICE_BOUNDS.md\`
-- 信息结构：\`research/TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md\`
-- Stage 2.3申报与计量：\`research/TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md\`
+- 代码仓库：`Fuyx661/Flexibility`
+- 研究规范仓库：`Fuyx661/gpt-`
+- 当前唯一流程主依据：`research/2026-12-10_UNIFIED_24H_MODEL_AND_PROCUREMENT_WORKFLOW.md`
+- 24小时数学主模型：`research/TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md`
+- 单小时采购流程：`research/询价采购.md`
+- Query/Award机制：`research/2026-12-10_BOUND_GUIDED_QUERY_AWARD_MECHANISM.md`
+- Provider参与模型：`research/动态阈值.md`
+- Provider价格界：`research/2026-12-07_PROVIDER_LEVEL_DYNAMIC_ACCEPTANCE_PRICE_BOUNDS.md`
+- 信息结构：`research/TSG_INFORMATION_STRUCTURE_AND_DECISION_TIMELINE.md`
+- Stage 2.3申报与计量：`research/TSG_STAGE_2_3_BASELINE_BASED_DECLARATION_AND_RELIABILITY_MODEL.md`
 
 如代码仓库中存在与以上规范冲突的旧实现，以最新统一流程为目标，但不得猜测未冻结的研究决定。先只读审计，再修改；不得直接重写整个BGQA。
 
@@ -150,7 +150,7 @@ Provider参与判断使用 \(\hat d\)，合同义务仍然是完整 \(q\)，最�
 
 ## 四、Provider动态参与模型
 
-严格按 \`research/动态阈值.md\` 实现：
+严格按 `research/动态阈值.md` 实现：
 
 \[
 \Theta_{ij,t}^{out}
@@ -387,7 +387,7 @@ EV跨越24:00的未完成会话任务必须保留到下一日状态，不得直�
 
 生成：
 
-\`BGQA_UNIFIED_24H_WORKFLOW_IMPLEMENTATION_REPORT.md\`
+`BGQA_UNIFIED_24H_WORKFLOW_IMPLEMENTATION_REPORT.md`
 
 报告必须说明：
 
