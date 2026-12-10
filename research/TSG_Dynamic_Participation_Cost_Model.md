@@ -1,5 +1,7 @@
 # 24小时采购中的 Provider 私有参与收益、成本与动态参与阈值
 
+> **现行规则提示（2026-12-10）：**本文件中的旧式 \(\theta_{i,t}^{part}=h_i(\psi_{i,t})\) 表达及“REJECT可能来自物理拒绝”的说明不再作为当前实现规范。当前参与条件、三类成本口径和价格界端点以[动态参与阈值](动态阈值.md)、[Provider价格上下界](2026-12-07_PROVIDER_LEVEL_DYNAMIC_ACCEPTANCE_PRICE_BOUNDS.md)和[统一24小时模型与采购流程](2026-12-10_UNIFIED_24H_MODEL_AND_PROCUREMENT_WORKFLOW.md)为准。本文件仅保留为早期建模背景，不能覆盖最新规范。
+
 **状态：**2026-12-09 已确认参与判断结构：每个 Provider 根据当前参数计算当期参与阈值，并比较合同参与收益减参与成本是否严格大于该阈值。具体收益函数、成本函数、阈值函数及参数校准仍为 OPEN/PROVISIONAL。  
 **适用范围：**24小时、1小时粒度的 BESS、CL、EV 柔性合同采购。  
 **主规范：**[24小时实际交付结算模型](TSG_24H_FINITE_HORIZON_MODEL_AND_EXPERIMENT_PLAN.md)。  
